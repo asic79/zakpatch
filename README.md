@@ -67,14 +67,14 @@ Plus cartridges. A save made with one build is refused by another build
 ("This save is from another version").
 
 #### Controls:
-A / Fire1: Action
-S / Fire2: Cancel / Double-tap skips cutscenes / Cursor double speed when held down
-Cursor keys / DPad: Cursor movement
-P / GX4000 Pause button: Save/Load menu
+- A / Fire1: Action
+- S / Fire2: Cancel / Double-tap skips cutscenes / Cursor double speed when held down
+- Cursor keys / DPad: Cursor movement
+- P / GX4000 Pause button: Save/Load menu
 
 #### Save/Load:
-The game will recognise the PicoGX and will use its save to SD card feature. If another flashcart is used, such as the C4CPC, the save/load function will use Drive A:
-PicoGX is the only way to save a game on a GX4000
+- The game will recognise the PicoGX and will use its save to SD card feature. If another flashcart is used, such as the C4CPC, the save/load function will use Drive A:
+- PicoGX is the only way to save a game on a GX4000
 
 ## Licence
 
