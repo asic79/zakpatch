@@ -1,7 +1,7 @@
 # zakpatch
 
 Builds a cartridge image of *Zak McKracken and the Alien Mindbenders* for
-the **Amstrad CPC 6128 Plus and GX4000** from your own copy of the original
+the **Amstrad CPC 6128 Plus and GX4000 (Expanded to 128KB RAM)** from your own copy of the original
 DOS game.
 
 The cartridge is an independent port: a SCUMM interpreter written in Z80
@@ -65,6 +65,16 @@ Write `zak.cpr` to a cartridge for a CPC 6128 Plus or GX4000 (a flash
 cartridge such as the Pico GX), or load it in an emulator that supports
 Plus cartridges. A save made with one build is refused by another build
 ("This save is from another version").
+
+#### Controls:
+A / Fire1: Action
+S / Fire2: Cancel / Double-tap skips cutscenes / Cursor double speed when held down
+Cursor keys / DPad: Cursor movement
+P / GX4000 Pause button: Save/Load menu
+
+#### Save/Load:
+The game will recognise the PicoGX and will use its save to SD card feature. If another flashcart is used, such as the C4CPC, the save/load function will use Drive A:
+PicoGX is the only way to save a game on a GX4000
 
 ## Licence
 
