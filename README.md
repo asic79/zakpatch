@@ -25,7 +25,7 @@ machine from your files. It is for your own use; do not share it.
 ## Build the cartridge
 
 ```sh
-git clone <this repository> zakpatch
+git clone https://github.com/asic79/zakpatch.git
 cd zakpatch
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
