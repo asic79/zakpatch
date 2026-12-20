@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 asic79
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# The game's data never enters git: the originals, everything extracted
+# from them and the build.
+originals/
+dos/
+data/
+build/
+cache/
+.venv/
+__pycache__/
+*.pyc

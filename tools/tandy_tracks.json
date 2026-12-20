@@ -1,0 +1,90 @@
+{
+ "_note": "TANDY-EXTRACT (2026-12-20): the twelve Tandy music tracks, rendered by tools/tandydrv.py from the DOS release's own driver (zak.exe) and sound resources.  Per track: the sound id, the first driver tick kept (the queueing interrupt is tick 0), the length and the VGM loop length in 44.1 kHz samples (0 = no loop) - the timing the game's music has always used (tools/sndlen.py reads these lengths).  Numbers only, no game data.",
+ "tick_samples": 186,
+ "tracks": [
+  {
+   "track": 1,
+   "sound": 95,
+   "start_tick": 0,
+   "samples": 3737670,
+   "loop_samples": 0
+  },
+  {
+   "track": 2,
+   "sound": 33,
+   "start_tick": 0,
+   "samples": 216132,
+   "loop_samples": 0
+  },
+  {
+   "track": 3,
+   "sound": 96,
+   "start_tick": 1,
+   "samples": 241056,
+   "loop_samples": 241056
+  },
+  {
+   "track": 4,
+   "sound": 87,
+   "start_tick": 0,
+   "samples": 11320704,
+   "loop_samples": 10285056
+  },
+  {
+   "track": 5,
+   "sound": 112,
+   "start_tick": 0,
+   "samples": 856902,
+   "loop_samples": 0
+  },
+  {
+   "track": 6,
+   "sound": 49,
+   "start_tick": 0,
+   "samples": 5547293,
+   "loop_samples": 4952064
+  },
+  {
+   "track": 7,
+   "sound": 114,
+   "start_tick": 0,
+   "samples": 285882,
+   "loop_samples": 285882
+  },
+  {
+   "track": 8,
+   "sound": 85,
+   "start_tick": 0,
+   "samples": 1562772,
+   "loop_samples": 1562400
+  },
+  {
+   "track": 9,
+   "sound": 32,
+   "start_tick": 0,
+   "samples": 354330,
+   "loop_samples": 0
+  },
+  {
+   "track": 10,
+   "sound": 103,
+   "start_tick": 0,
+   "samples": 1714176,
+   "loop_samples": 0
+  },
+  {
+   "track": 11,
+   "sound": 102,
+   "start_tick": 0,
+   "samples": 2190336,
+   "loop_samples": 0
+  },
+  {
+   "track": 12,
+   "sound": 104,
+   "start_tick": 0,
+   "samples": 1238202,
+   "loop_samples": 1238202
+  }
+ ]
+}

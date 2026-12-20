@@ -1,0 +1,135 @@
+{
+ "_note": "PATCHER (2026-12-20): data/ files made of the originals' bytes plus owner bytes - each a list of steps: a run of a global script ({script, at, len}; the file as data/scripts_dos holds it) or a room resource ({room, at, len}), or owner bytes ({hex}).  The literal bytes are the owner's (test-script tails, BERMUDA-ALLOW's timer); tools/patcher.py recipe FILE derives one",
+ "prebuilt/extra/script231.bin": [
+  {
+   "hex": "14000000"
+  },
+  {
+   "script": 1,
+   "at": 4,
+   "len": 17
+  },
+  {
+   "hex": "42ef00"
+  }
+ ],
+ "prebuilt/extra/script236.bin": [
+  {
+   "hex": "1c0000"
+  },
+  {
+   "script": 1,
+   "at": 20,
+   "len": 21
+  },
+  {
+   "hex": "2d012e0101321e00"
+  }
+ ],
+ "prebuilt/extra/script237.bin": [
+  {
+   "hex": "19000000"
+  },
+  {
+   "script": 1,
+   "at": 4,
+   "len": 17
+  },
+  {
+   "hex": "2d012e0101321e00"
+  }
+ ],
+ "prebuilt/extra/script248.bin": [
+  {
+   "hex": "8e000000"
+  },
+  {
+   "script": 1,
+   "at": 4,
+   "len": 117
+  },
+  {
+   "script": 127,
+   "at": 4,
+   "len": 24
+  },
+  {
+   "hex": "00"
+  }
+ ],
+ "prebuilt/extra/script251.bin": [
+  {
+   "script": 1,
+   "at": 4,
+   "len": 111
+  },
+  {
+   "hex": "2d012e0101321e00"
+  }
+ ],
+ "prebuilt/extra/script252.bin": [
+  {
+   "hex": "78000000"
+  },
+  {
+   "script": 1,
+   "at": 4,
+   "len": 119
+  },
+  {
+   "hex": "00"
+  }
+ ],
+ "prebuilt/extra/script253.bin": [
+  {
+   "hex": "5a000000"
+  },
+  {
+   "script": 1,
+   "at": 4,
+   "len": 87
+  },
+  {
+   "hex": "427f00"
+  }
+ ],
+ "prebuilt/extra/script255.bin": [
+  {
+   "hex": "79000000"
+  },
+  {
+   "script": 1,
+   "at": 4,
+   "len": 113
+  },
+  {
+   "hex": "2d012e0101321e00"
+  }
+ ],
+ "prebuilt/extra/script256.bin": [
+  {
+   "script": 1,
+   "at": 4,
+   "len": 109
+  },
+  {
+   "hex": "2d012e0101321e00"
+  }
+ ],
+ "rooms/room010.res": [
+  {
+   "room": 10,
+   "at": 0,
+   "len": 3728
+  },
+  {
+   "hex": "b7fc",
+   "_why": "BERMUDA-ALLOW (owner, 364ba10): object 229's reset timer 420 -> 840 jiffies, the word -421 -> -841"
+  },
+  {
+   "room": 10,
+   "at": 3730,
+   "len": 1892
+  }
+ ]
+}

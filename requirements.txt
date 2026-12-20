@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 asic79
+# SPDX-License-Identifier: GPL-3.0-or-later
+# The Python packages the build uses (the versions it was verified with).
+numpy==2.5.4
+pillow==13.0.0
+z80==1.2.0

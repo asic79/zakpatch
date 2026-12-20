@@ -1,0 +1,19 @@
+# SPDX annotations for the files that cannot carry a header comment.  If
+# several entries match a file, the last one applies.  NOTICE.md explains
+# the third-party entries.
+version = 1
+
+[[annotations]]
+path = ["**/*.json", "**/*.bin", "README.md"]
+SPDX-FileCopyrightText = "2026 asic79"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+[[annotations]]
+path = ["tools/patch_fixtures/v2_opcodes.json", "tools/patch_fixtures/prebuilt/v1_lengths.bin"]
+SPDX-FileCopyrightText = "The ScummVM developers (ScummVM's COPYRIGHT file)"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+[[annotations]]
+path = "tools/sjasmplus"
+SPDX-FileCopyrightText = "2016 aprisobal"
+SPDX-License-Identifier = "BSD-3-Clause"

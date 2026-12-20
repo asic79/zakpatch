@@ -1,0 +1,629 @@
+{
+ "release": "Zak McKracken and the Alien Mindbenders, DOS (EGA, v1 index 0x0A31)",
+ "note": "PATCHER (2026-12-20): the source set ./patch_cart.sh accepts - sizes and SHA-256 only, no content (docs/PATCHER.md).  TANDY-EXTRACT (2026-12-20): the DOS files only - the Tandy music is rendered from them (tools/tandydrv.py), no capture is read",
+ "files": [
+  {
+   "path": "00.lfl",
+   "size": 1896,
+   "sha256": "e2ea0e3cd72c412665458cff8c5202bbb7ae2322ede0d35190485d875ca1356f"
+  },
+  {
+   "path": "01.lfl",
+   "size": 13493,
+   "sha256": "22808df117328c3e1cf21b123fe650b1ac1d8a547ccbbc149f5129e28851c5e8"
+  },
+  {
+   "path": "02.lfl",
+   "size": 9531,
+   "sha256": "65d573b6a17fd4192343d3cbf2b239b55e73b944c519cd2109ca8ae2b0a6221e"
+  },
+  {
+   "path": "03.lfl",
+   "size": 9860,
+   "sha256": "7448dcb71eada81edf820d138c4616b8a8d55bc06d169a776a157f08c41c8527"
+  },
+  {
+   "path": "04.lfl",
+   "size": 8521,
+   "sha256": "4f4554d18ac811935beadaebb718da88c73654b0afbd4be5e9f2a22d58bc2729"
+  },
+  {
+   "path": "05.lfl",
+   "size": 6599,
+   "sha256": "0d472435ea9f26f4b1a0ba757197e48d0ec5e971124604ee6949f7a64902a8f2"
+  },
+  {
+   "path": "06.lfl",
+   "size": 5278,
+   "sha256": "4318819030134d942a629b2a6643089401c283ff5304a3d9aabff7ce30427672"
+  },
+  {
+   "path": "07.lfl",
+   "size": 9633,
+   "sha256": "c9e48a6e468f0ff4796fa6e2b6b3411be22d5039b76064cca5e18bc3132b6a51"
+  },
+  {
+   "path": "08.lfl",
+   "size": 8407,
+   "sha256": "907414851e3e75394a835285158f094758eebe811b74f0c8c17c7362b6fef78c"
+  },
+  {
+   "path": "09.lfl",
+   "size": 4227,
+   "sha256": "7f5e3131bd82afdc83641cb9bff487331e051c454abf8e4574582cdc4fe7c0bc"
+  },
+  {
+   "path": "10.lfl",
+   "size": 9209,
+   "sha256": "b2ebc89b60d0fd92487ca172d97ec28d468d5802ea19e6427b16d914cec582e5"
+  },
+  {
+   "path": "11.lfl",
+   "size": 12334,
+   "sha256": "a2358e517ebecb60e268d6a9b83c4f4eeb6823f6c70d4a34da54b4724602913e"
+  },
+  {
+   "path": "12.lfl",
+   "size": 4215,
+   "sha256": "1632dc02dccb46c835d014c866779dfd14cd7f13955ebb945fc7c0155f824759"
+  },
+  {
+   "path": "13.lfl",
+   "size": 6162,
+   "sha256": "875d40f20102ad185e5c0dc09ba7f670d7e2941d6d5f4e2f94c38faa5a413edf"
+  },
+  {
+   "path": "14.lfl",
+   "size": 6721,
+   "sha256": "76b01f3ecf607ceace3a45c186fa389a46457bec95fe2467932a19b8e0a0de37"
+  },
+  {
+   "path": "15.lfl",
+   "size": 5743,
+   "sha256": "6cfc93bea0a6e56917cf15da4740b434fde749ca7bcc7dca8420987fdfb8c820"
+  },
+  {
+   "path": "16.lfl",
+   "size": 9091,
+   "sha256": "cad2e935276aa082957201f293307af43aa8396b0af8bb0e0ddfbb0615e1fd93"
+  },
+  {
+   "path": "17.lfl",
+   "size": 8074,
+   "sha256": "a62ef14477093d4312e9c0d616521cb2bcb2a00d883815254983f72749cc1e22"
+  },
+  {
+   "path": "18.lfl",
+   "size": 6149,
+   "sha256": "ae713937bf2bd9e2dc0de68066dfd5561ed9dab2cf5ddb0614eba160ded4f3fb"
+  },
+  {
+   "path": "19.lfl",
+   "size": 5470,
+   "sha256": "146e5baed141ac830ea811dae40c0f2fc8d303f9b8942de154074b37d1f4ad43"
+  },
+  {
+   "path": "20.lfl",
+   "size": 2695,
+   "sha256": "ba1f423196a45c3b188202fa15a4acc836dc9aec73fd509b93adcf278721f1b9"
+  },
+  {
+   "path": "21.lfl",
+   "size": 3605,
+   "sha256": "a647e2f8d8d1e1f245f77413009508c749a9b8dbb6a93e5d3b86d7c6679820d2"
+  },
+  {
+   "path": "22.lfl",
+   "size": 3341,
+   "sha256": "235368de9d5310fba9c34b2acc51f8abeac6623fcb939506f6076baaeb2e3875"
+  },
+  {
+   "path": "23.lfl",
+   "size": 5810,
+   "sha256": "3bf27731724646fc55b633c4057d33f653d659f3eaf9c0564f818123f5c26036"
+  },
+  {
+   "path": "24.lfl",
+   "size": 2849,
+   "sha256": "c92326bd23b6d621da09f856321762f33bc1949847c49b1ca5fe204e631b7e72"
+  },
+  {
+   "path": "25.lfl",
+   "size": 6724,
+   "sha256": "b2d7b5e5b5ef8bac79c6f483701c66f34def854dba08f93b86e035db2117672b"
+  },
+  {
+   "path": "26.lfl",
+   "size": 4172,
+   "sha256": "80767c7a6fe9ef69c3f82821b31dca15d80833a58b7a1dd273d56e6eb074066d"
+  },
+  {
+   "path": "27.lfl",
+   "size": 7129,
+   "sha256": "2cb81a3d9fad17fefe1a9a1a2a58b5312784ec37dc4b89ff532755e3142f0834"
+  },
+  {
+   "path": "28.lfl",
+   "size": 10546,
+   "sha256": "ffc3f717b2aa9c83094e3c0a779a4809edca707764513f94e323b6b7d0bbf56a"
+  },
+  {
+   "path": "29.lfl",
+   "size": 2817,
+   "sha256": "3758b45b638f7e9f5022641323c8883815d4ed2353ce22dc76a815cff25b0181"
+  },
+  {
+   "path": "30.lfl",
+   "size": 7171,
+   "sha256": "8481f92faef7cb7172bb72bd9115d0c860cb333ed25ab15962302ba33a3e6418"
+  },
+  {
+   "path": "31.lfl",
+   "size": 4844,
+   "sha256": "304b9263fbeef214a58e07e0a4ae8259e8fd1d82b09fe272731817575bf0e437"
+  },
+  {
+   "path": "32.lfl",
+   "size": 4082,
+   "sha256": "865e070238f87e1e2252d97326c16da73bcc7a25b72ce6c5c55c7c314590d18e"
+  },
+  {
+   "path": "33.lfl",
+   "size": 6162,
+   "sha256": "18898e20263bd4252f5f1a4418547113514bce0cb5f12e9041ce7c3cd0a3527e"
+  },
+  {
+   "path": "34.lfl",
+   "size": 1420,
+   "sha256": "9b83c2a749e4232decd1ac4e097e54aa6f55e2126130b4b4fd2b8c50fed01dfa"
+  },
+  {
+   "path": "35.lfl",
+   "size": 7171,
+   "sha256": "2f5bb4f373299cf95f322641a4f9d1ac3653e68bd0a96e0011e6bc08a02ad70a"
+  },
+  {
+   "path": "36.lfl",
+   "size": 3415,
+   "sha256": "e04b11e845cf777c8808290b490ea1164bca760bf3f89d5e1e0317c4fecbadad"
+  },
+  {
+   "path": "37.lfl",
+   "size": 6008,
+   "sha256": "c59009fb8ec0cea047e4ded0a62b26d942865798774736bb10d701ce533dbffe"
+  },
+  {
+   "path": "38.lfl",
+   "size": 8798,
+   "sha256": "d41ddb62ca7a57473987b0206fe7698d8a35e6e20937d196bb313fc3e1769fa4"
+  },
+  {
+   "path": "39.lfl",
+   "size": 3802,
+   "sha256": "275763f03d728a85e23c886faa5ba9ff6c116bf4e2a38d81244f3193dbf160aa"
+  },
+  {
+   "path": "40.lfl",
+   "size": 6373,
+   "sha256": "692f4b2b00e60fb795c20947d21edeb676f3d3cc9c5a291d38b046b16a127bd8"
+  },
+  {
+   "path": "41.lfl",
+   "size": 3539,
+   "sha256": "e2a135e6f0c4a4e901d8273481688a517a0f55f18b66963a58aa1c6879f746bd"
+  },
+  {
+   "path": "42.lfl",
+   "size": 5442,
+   "sha256": "e77c4b01d0982827eb2bdecd1b6ea7a4dac3e086750b0f794713f07a49fc152d"
+  },
+  {
+   "path": "43.lfl",
+   "size": 3874,
+   "sha256": "47a48945dea6cb4712d3aac64674a6cfc99d8f044b95e3cb1442778ccec3166c"
+  },
+  {
+   "path": "44.lfl",
+   "size": 7334,
+   "sha256": "37f0875e4bad9624d66c409c143cf1f866f1e5303f52e879446307780888b2ba"
+  },
+  {
+   "path": "45.lfl",
+   "size": 3458,
+   "sha256": "f51de57fdec78c236f3c2701ae9f83a7c9c97b10227f73088c672507ca729e85"
+  },
+  {
+   "path": "46.lfl",
+   "size": 2935,
+   "sha256": "fdf02a06f50500fca19c63723b2dd4fbab3d81adb142431083ff1737105f1125"
+  },
+  {
+   "path": "47.lfl",
+   "size": 8473,
+   "sha256": "28fd3c24b437c82b17b702f3e1b19d9f1a24d49702e2ecc1c10e532a8c2ba3b8"
+  },
+  {
+   "path": "48.lfl",
+   "size": 2561,
+   "sha256": "295bbcb92c214ca588183d32af3bfe08d86702301621b631759363ea453f86ce"
+  },
+  {
+   "path": "49.lfl",
+   "size": 13515,
+   "sha256": "bc28e706b4881439debe11858c1c962efba6580f720d0a8abef416953c6372fb"
+  },
+  {
+   "path": "50.lfl",
+   "size": 3619,
+   "sha256": "7dd31ee4ed39c2c79dfe069eafd57d066d51d6d6a241b8c273e3d6bdd40d2fd4"
+  },
+  {
+   "path": "51.lfl",
+   "size": 2160,
+   "sha256": "589ba08ebb33448df84e49d425d47879e3aa856e84858147ef28ab51b57f2b17"
+  },
+  {
+   "path": "52.lfl",
+   "size": 2770,
+   "sha256": "61d2402703a7e95851876fee7e779225f4dfad0df35988d680b81a826a5b7cb9"
+  },
+  {
+   "path": "53.lfl",
+   "size": 3921,
+   "sha256": "451bc7818c18794f14affadf561698db6f22f8bfa3fab40c09b76bf89be69ea9"
+  },
+  {
+   "path": "54.lfl",
+   "size": 2420,
+   "sha256": "570d371bfc02c8fa1f22ad932cc035e1d805e13ae2abb93d32fd879e58801a5c"
+  },
+  {
+   "path": "55.lfl",
+   "size": 2494,
+   "sha256": "26af913d6e50d81ec7852377d2556bf7eaaa42db294e2145e6b199159432c3ac"
+  },
+  {
+   "path": "56.lfl",
+   "size": 3166,
+   "sha256": "159461473d7fec5035b71bad68b5f57d177da4f564c4402354371afa958c02d8"
+  },
+  {
+   "path": "57.lfl",
+   "size": 1305,
+   "sha256": "0be006078fdf65c8ea20435a16020fe106aa27e7843cb0339c3c65ba6a8dce3a"
+  },
+  {
+   "path": "58.lfl",
+   "size": 2153,
+   "sha256": "51c311d281ee1790c038e58df6034448f8898d6465760832b1ab6dbe3678ff6b"
+  },
+  {
+   "path": "zak.exe",
+   "size": 75021,
+   "sha256": "8d349cd30c6afe3e7eeb9d3ef7fa7258c26972185c0a8a356b8731586c722634"
+  }
+ ],
+ "outputs": {
+  "music_tandy/01.vgz": "1e48b73ea313158a2a0e9dd342393c00d61973c85f183e268b466367c6c2dacf",
+  "music_tandy/02.vgz": "31c9923d4258d1d0b7171ba5504058d3ce3da5017149bd9345644d0375be7b99",
+  "music_tandy/03.vgz": "f3c61908366fdb7088598fa540e71c237692953d504cb84fda7ef2f3c2e4f715",
+  "music_tandy/04.vgz": "d7e0e4b0b6a484b722ee3007e37535c47780104ae4438dcdeddd62a74b0ea038",
+  "music_tandy/05.vgz": "2994d2c8482ac928d9d34ba8b245bf8798530d13e9f2766ab64f000f412e0f44",
+  "music_tandy/06.vgz": "faeddd13f2b3573da99043afca83dbb7a6878e4a6d8e76605965d4b2bd31c69d",
+  "music_tandy/07.vgz": "a522ea9fc57305c8c8556527e778cadfc06a0e7c1ec444021afa5ab6cad14f3f",
+  "music_tandy/08.vgz": "71002dc744e7adcc75fbb9af690b68e01c6ed22f151c713d586356852ec224b0",
+  "music_tandy/09.vgz": "284f62d76eba23534c57167c7bb5d61ef68bfae506c7e197c90bcaaea0a4bec2",
+  "music_tandy/10.vgz": "ceb48bab2b433ae8cb2a49c152f5a84268c96532ca9fd417d02c4fb725097e04",
+  "music_tandy/11.vgz": "d8a523f729a9975b6a3b6e373dc68e8b511749199d2dfc2f8e9705e8b454c7d1",
+  "music_tandy/12.vgz": "154297a6996f8c0a70b5b8260464bcec0dd2f35930b28c34b2bac92b10c69208",
+  "prebuilt/ay/01.ay.bin": "4fcdc7640b26f70f5cdd66d5ed9d05134ef0d5a9e4faa71ccd56e5969b1baf35",
+  "prebuilt/ay/01.ay.bin.json": "e578cc9b9c4f76b83c9e1126f94634e8e23f159469ae0d1545905a6dfa5b7f23",
+  "prebuilt/ay/01.ayc.bin": "64400d328adb3e23c97bd5b98483c26be27eb5ab9f209838235f8c831ab1e7ae",
+  "prebuilt/ay/02.ay.bin": "d7006eddef48a48c375ec8c264acdf77d8acce8df1cf44c34d7e7827037deac7",
+  "prebuilt/ay/02.ay.bin.json": "75b55d43c8dd16ada4442c0b2086104fc144d278cc9250d3621b4af290f99810",
+  "prebuilt/ay/02.ayc.bin": "6adf3164a8f8b15009063b8e5a6d12c32d3d33bd27de06842b72a91e0a6d3219",
+  "prebuilt/ay/03.ay.bin": "14e9b024ebeadf489ebb4e659b8d264dd3717f12267c982cab2058331c4fe971",
+  "prebuilt/ay/03.ay.bin.json": "7ee3069c95bf513136eb456f5bd868f5a9da2a8cd228cda6e828d8e3c018e0b1",
+  "prebuilt/ay/03.ayc.bin": "6078baa4cec8cf1c596be707b9ca4811bcb7932bcce582afafde247f339e101f",
+  "prebuilt/ay/04.ay.bin": "089aef536621749f351cb0f8b5fc6f8ac2eed7f93bd4b5be0405d10156c3b614",
+  "prebuilt/ay/04.ay.bin.json": "bc454fcd9738ab5cf55262932b89bbecae288c59eca2068788237851b8ccd674",
+  "prebuilt/ay/04.ayc.bin": "3040b6e896bf7a59f071e12222be8fde4a169f26f263714a5d8d2e1db2a9fa92",
+  "prebuilt/ay/05.ay.bin": "ce12df89fb9e10b80daf9eb38d5f7bc5dab326ce8dddf936e3bb1aaab9ce2c28",
+  "prebuilt/ay/05.ay.bin.json": "3be9e1ac40ae8333c8315e053f9718df2b67ac9f17975568f0a05b7580b609fb",
+  "prebuilt/ay/05.ayc.bin": "b1d89b4739260be146c3ec75704d9350bbfed1dfe2acec3e1619b100f5440c92",
+  "prebuilt/ay/06.ay.bin": "c170abadbd1b2d27d761ec4fba35bad9d9c2bab18920e418d19a927979a9c562",
+  "prebuilt/ay/06.ay.bin.json": "82beed64fb9faa3f7567595f01ad8fe915871a626071355899b0c35ba9a9d9ef",
+  "prebuilt/ay/06.ayc.bin": "3fe34d0a5012f32c2c4abbb7dea89cca68755cb3f27e1379cb52b8485f467c40",
+  "prebuilt/ay/07.ay.bin": "5c0be2b246949e974587f5033169b7cbfd849c9564ec3593ff0c63d7abe184c3",
+  "prebuilt/ay/07.ay.bin.json": "8e6baad86eb4222d9c89b34a0fd2c5436c5add0b1f1cd21b4c146b778d1871e4",
+  "prebuilt/ay/07.ayc.bin": "291caca7398dadbc0bd5ce5368ca7c2ed519ce135855e2758209290bc7b08122",
+  "prebuilt/ay/08.ay.bin": "995c72334222f08168f55883327eece40c98ec31515d5da1276fa8692ff5066c",
+  "prebuilt/ay/08.ay.bin.json": "7f3c783ee63766f3c3649ff04df64486bcf77d35e08a762d38ad29d92b07e287",
+  "prebuilt/ay/08.ayc.bin": "7c096dd1e1fe2710174736d7869bb758158601770d1d28665331f917885e005d",
+  "prebuilt/ay/09.ay.bin": "f978cda51e35f09a561c5f2b8125d5dd59c333b265e0e4bd2d9c2526d8b18d49",
+  "prebuilt/ay/09.ay.bin.json": "f40b93914b2b610046504d511138efa2984ad20fc13c4a62664baf0cba4fe455",
+  "prebuilt/ay/09.ayc.bin": "4019413dfc040a9093b43c2c5a2155d0646468877c7da01857f9b4a7aca204cf",
+  "prebuilt/ay/10.ay.bin": "09e0595696d90ee9813f4f8b31624070c0b74db1fd071618cd4360b25e7bfb3d",
+  "prebuilt/ay/10.ay.bin.json": "4cf6af6b917d55ccc027199ffa70ad5af8a5f1493a3364e8b4bcea2cfdf64753",
+  "prebuilt/ay/10.ayc.bin": "cf27a09b35b96408a51cf25fc777d465a94edcb683c8268c6915f3e39ac20ff7",
+  "prebuilt/ay/11.ay.bin": "10955cc9c75097fe2922ff07730fe840a3e428d88f83c5a92850abbbb524794e",
+  "prebuilt/ay/11.ay.bin.json": "1bee46a198b45e480c1978b75911a303745d09d1e2eef4e72c95f928af8599b2",
+  "prebuilt/ay/11.ayc.bin": "8f9a33c938d1450467648dd093b7f990b66c9298d69c47625e4f0dd29d5c2453",
+  "prebuilt/ay/12.ay.bin": "b4960526261aff6d75168c0e20eb33045b740e5fdeb8c8772e54f404f42648fe",
+  "prebuilt/ay/12.ay.bin.json": "98492719e7f1f39eb793568ddaefaa319f528f8d5de9d24d7dd29c2314503574",
+  "prebuilt/ay/12.ayc.bin": "78d01ab15f6d8f0147d48bf034480dde22d635f1f0eb8bd7b7380af34e122d3f",
+  "prebuilt/boot_state.bin": "c6c6d3258db46580fb9027050f0d02fff1819d873a17fd4faa9449af476e7e50",
+  "prebuilt/extra/script231.bin": "ab6aa0a7bca1b833dfe78483015ec8c20b4972d6a70debf96628cf4982f78b84",
+  "prebuilt/extra/script232.bin": "1669394afe23c50296b3187bdf9cd28b4f5576d7cc94d61d6c3dd18be05dfbea",
+  "prebuilt/extra/script233.bin": "b71a1776101a720f75286e78f953b6e8b9bec73a68a55b3cf482b591870a37e6",
+  "prebuilt/extra/script234.bin": "7352bf814abf4c39b2c21a9a02c46420493a46b64c1093a969f0be4b3bd95d36",
+  "prebuilt/extra/script235.bin": "0c6a920dbf31c984540837adc7f89e69b20316f41d7fb06eec5ae64cd8618256",
+  "prebuilt/extra/script236.bin": "391387b68cfd5f7161c03ca4c4d81f0067e1d0760dda67299ad9efbb701b7537",
+  "prebuilt/extra/script237.bin": "a7c0814218d3c808082142648878e929151520ccb04d0e464a90637cdd3702be",
+  "prebuilt/extra/script238.bin": "1500d9b02bb606780f6ea46ee3adbd04e4193b7e979ef97c051486f0642d4a85",
+  "prebuilt/extra/script239.bin": "db0c2e683a48769fc1c7e10ce2090f6f609372648e2ef2497b0068ea878c910a",
+  "prebuilt/extra/script243.bin": "f3e81071cd68701f1211c2bf4df9b4cbfdb4e331b41c8cd4e4c8d00758de058d",
+  "prebuilt/extra/script245.bin": "c249349b09bc74674691f4c93824f655261a4b73e6179eb739ba62242a4255c0",
+  "prebuilt/extra/script246.bin": "724dce1198a29c25867bb6b5f71c87b5cec833b9357e0c2332f14eee07dd847f",
+  "prebuilt/extra/script248.bin": "5e11ef985312109c64ba0abbd94ff634631bb07db019c94f7321146eb3b98bf8",
+  "prebuilt/extra/script249.bin": "f9310aeaa3f8aa5ac9ae6ec5272568ae9d5e262e8cf7e381ff2037b9a1fa0507",
+  "prebuilt/extra/script250.bin": "fb5d0223c6a8bc1eff2eccf3dff56410b5c618dd037933d037981e1f4b1bec0a",
+  "prebuilt/extra/script251.bin": "8718e0af19cbb05a7cb55747947d50a3fffd15529ac5a8cdcee8c80043ef395a",
+  "prebuilt/extra/script252.bin": "1c70a5110fb38ba36a580c5dbcaa9031cf2ff4aaa1ebca875281ecd58bf3e11f",
+  "prebuilt/extra/script253.bin": "47aae38d1a3f5adf27ae3f0cb59015f839212add8c452d1d46340445ee1dfdab",
+  "prebuilt/extra/script254.bin": "d636f41a4eb230c53c32ffa63f4e9156588e6996d5d2b1182497d1e4cf83caff",
+  "prebuilt/extra/script255.bin": "d29a1ec1c319670bb088a9aadd6f2138a59420a59c69e830576c2d9f4935aa10",
+  "prebuilt/extra/script256.bin": "115addebb5faf2b445611e257e00722ca9dd5e420b2b077f4649bc7d5bc8bd10",
+  "prebuilt/font8.bin": "3dee4ab438ed90e6f0bd5653819d4f9a2e54c2febcc0c7f82a6f4cdf6bd4a95d",
+  "prebuilt/v1_lengths.bin": "fccf34a670cb07527dca926bd96677236060260320c601b3c00214490416aa94",
+  "rooms/room001.res": "27521d8892d74ebc9a9131259125b94b17eed17413915b241ced63973e99a5f8",
+  "rooms/room002.res": "80ab80cac4c382ee2ef007202ab1b60f910f2624d196d73e885c01b6d4c5f7b6",
+  "rooms/room003.res": "d68da78ebaa061e2ff71c930192b105e93e370183f588e309c8e27eb3a493a77",
+  "rooms/room004.res": "5030728d1886d55d8b1d7316b50bbfcf8e733968668543fc2e09a0b2691e3a1b",
+  "rooms/room005.res": "7c1fe76e99bdb041693565606d1e2eb48aac2936fc7074f2833f6bc405ac346d",
+  "rooms/room006.res": "322d4404d2af51f2044d72115077eb27c496b7a42361d40417b8015630cc7555",
+  "rooms/room007.res": "41bd68352ecae6e728a4a351dbf7d6677a860bcc5471a887e0b7bb02883d5a9d",
+  "rooms/room008.res": "c4b3b843947f7bd3d19131af6b8b1a69a366742553f2bcdd9f19fd9d5df5067f",
+  "rooms/room009.res": "aafb026dae73c547487b54f077cf7236257949f89925a5a0bdd6e16c1ad85078",
+  "rooms/room010.res": "458fe51ebad243e35a6a9816056284ca4b3cb7f8551ff4d259ae906362aa85d1",
+  "rooms/room011.res": "0cab4c94829cc9be4488c853dfc8c613e0f93d11cd724f9e3db5d04d88423159",
+  "rooms/room012.res": "538accaf393e04c6e575445b23786026698deb1fea59dd5360e504855c1e93b7",
+  "rooms/room013.res": "61665a6a35d66102a4fa5673acf3199585f74099a7b6b655255de59867cfade8",
+  "rooms/room014.res": "380e882733c9c96ab3e46e23fd53ecb533f83ead55ead1f229787922965f1918",
+  "rooms/room015.res": "c9148c8bb9991a0dfa1d918c2bd2f7fa47a2a7858aed0ed2d43db015309df349",
+  "rooms/room016.res": "0b24488b00b39de3089446d081f6ef4ee456a6c62d3bf7ca0718142fd0d93b7c",
+  "rooms/room017.res": "09cbdc21c034782011982ad4964e71311679f012ff5af8b4b0622fad6d743a76",
+  "rooms/room018.res": "1b6e18ec9e29cdcc9e9b34c37a2e2d09053241b0fe2c12ea11654235d629e310",
+  "rooms/room019.res": "4ba312ddc590be5b3c1e9cadcf5942452ca4f20828690bd4b8812b821222c2c3",
+  "rooms/room020.res": "763dab907eec5d10c95e50f4f1661be1364f37f8db8f8be52d7a40f59daa54d1",
+  "rooms/room021.res": "82bb95207c6b575ac1dde31d7482b661e6a075dea43e6b8dfa49d004f715b8c9",
+  "rooms/room022.res": "b870b0b06fce0be843b6b4b1613659891f550ced8a789b7eacea27bf273f753c",
+  "rooms/room023.res": "af5d353d4d6bb2420349795ef3c6023922577c79af2b3ead2e8b4a18edc692ba",
+  "rooms/room024.res": "0f75b436f8d7170c2e5c81553f8cc6c305cf514ce505e3ebb5bb560c62824c7e",
+  "rooms/room025.res": "9ad25d49ea807510da87904325d41965b18727fdbd619b8e648652754b3548db",
+  "rooms/room026.res": "e7e8d922fc1941fdd5e300e68e5d9497fa33ff2c1f560761550d20429444157e",
+  "rooms/room027.res": "082020aad745af9e891bfc6de7f6c15c8fc79114bad3d332f04f34a1f88b40a6",
+  "rooms/room028.res": "a19613808232cd89588299df4d2384bb77050167ec8e687fb21eb94ce54cc715",
+  "rooms/room029.res": "05e17148a8460d440660a3f51559aac5a9051ee7f83964c8b82f949ab32eab88",
+  "rooms/room030.res": "8a6f5fc9d7c4c50b902eb64466381666ae613b9a7619c6f1db92c9e321bf636b",
+  "rooms/room031.res": "43311ecacf945a9c34ac2ae59e3e2ebcaa15d718074054fbb81b9d2f99da2af4",
+  "rooms/room032.res": "62a595359068b8e394a132a4dabb4fb805b315731e78088c46adab995366c7b5",
+  "rooms/room033.res": "eb08f933e621cb3b703f10c4ba5f368051945b736e53222a8af3424667384344",
+  "rooms/room034.res": "699ee76781c0b8434dde15909cd0f49448985f0687b57383f6d1f7276aacdfa0",
+  "rooms/room035.res": "caf5af2cccf489e4d76616da190ba6dbedeb2ca53e75daa46f513b187084d1bf",
+  "rooms/room036.res": "2ac00c65e8d8d12d8ea15cdb65e0737259219f6e5823b316b6af47fb1c4ae6f8",
+  "rooms/room037.res": "ad3f375796a774ba2eec2d9c2f1100be892f58ed92c8dddfe1bf564ea4204a96",
+  "rooms/room038.res": "bc98fc0ec07b85d16354e399c9fe3b846db58de12c6dbbe422e61a2d144b4935",
+  "rooms/room039.res": "500c1146ddd81f02247c694d80a3b2263969c1f86c2263fecde1aab3bc4ac1d0",
+  "rooms/room040.res": "a3962d18c0eeb6ca89fce82e3b4cad6f1ae5eeeafe0f1b3523547d338a0a65ac",
+  "rooms/room041.res": "c23e6bbdc89c1fbf7189122bf37ac72a0cac995f88d6bcd3ca46e639372b6d77",
+  "rooms/room042.res": "0424c6b47a20fa6ac78c095d6df60ec03ff6dae8779f165c63c14d7d0fe7faf1",
+  "rooms/room043.res": "3da65d9e9782a0d952887f6ed998e3a01b78b1154cc040f162c2483924c35418",
+  "rooms/room044.res": "81b15f39ba1e90512124fb432a76b73650525570fee1c655bab2104fc7d6736b",
+  "rooms/room045.res": "2d0930406b88452d84c4ccb91a60a3820561380613eaf5c9bda79078c33ad88a",
+  "rooms/room046.res": "675ece4bbf42de0896d937f21d412a78e8ce460c86ef6b83d24cd2414782a418",
+  "rooms/room047.res": "07cb361c9a6ca72c771d0094542531c78473923f6f4cae7c59fc94a069751773",
+  "rooms/room048.res": "015aaf54c08389fa48ee9f0c9f9d8d44bed09b09329993f983f980d0b0483e79",
+  "rooms/room049.res": "dc307b4431a4f50168611bdc6f763d3afec53967976d52dc26bb2a89efa2fc29",
+  "rooms/room050.res": "1a585a0b175500728d114b18b22055686304e80acbace945ea1813156f069b1d",
+  "rooms/room051.res": "2cffdd3479281833a690890a56ff5ce29ba2bf5915868a8807bc7d1ab73b27b9",
+  "rooms/room052.res": "51837e61cf130bd04f5b293a9bb4a2febd17ebe96a8b7d7554b1840eb6de4fe4",
+  "rooms/room053.res": "efd3b36284d65cdf9b3b76d844068a3babef612edf03847831cafaa0b0373ac8",
+  "rooms/room054.res": "cbc262192e9e3de39c0c10165e471dfaf79c584fd295c6c8ee5e50b65fcf6eef",
+  "rooms/room055.res": "69a9bbe0e5cbb0216c5c02ae2bab7bd5fcf2be31cc81863354e6a073a8501214",
+  "rooms/room056.res": "78d1d2fda3af57a3619bdaf4e442df8dcbd729c5312b85ca2376893a42bd44f9",
+  "rooms/room057.res": "29360a13318c3d580115d2d1cb179e137291478d232f1a1ee6710eefe6cfbdd6",
+  "rooms/room058.res": "db3ea46bf21c7cce5be030208b606f9f1d21a16597607f60a9f72a85027d4d14",
+  "scripts_dos/script001.bin": "0692307fefc93419ea0f69879075fb84c55a8154eabaa7400aa35a3c1a58ac4a",
+  "scripts_dos/script002.bin": "437ccd89a150abd32b0f34bfe09dbc0024e28c4613b73fb4f0d152d5f7bc6319",
+  "scripts_dos/script003.bin": "538347a921616c432f285237b472b324375f7dc4808c0f8bd25d0d4d3ebe3231",
+  "scripts_dos/script004.bin": "42fef072204da20860521c778770b0dd9e85bffd0cc4d182489f286093ce7e7b",
+  "scripts_dos/script005.bin": "f4e2374e208a349e9c30a5f8742f331647cc836b6813ae1c2a15626196046393",
+  "scripts_dos/script006.bin": "dba6ed1b979da248f57672129042b082747c26678c643a6d71fedc7443697381",
+  "scripts_dos/script007.bin": "cfd4f184fff9a02d0ddf3c2cb8514496b8ffa63b1257129af493412a0caf8ee9",
+  "scripts_dos/script008.bin": "015279da527064d332bb1e3127de2a59453e54c4702e96c290603c5c618607b7",
+  "scripts_dos/script009.bin": "3a08de2acb419ff5711ea6a735477855f00892e9c6fc17725449effaafa35f93",
+  "scripts_dos/script010.bin": "d8f591bbf255bc5cfa3558e8dbc0b657670e4fe5da80661612f4e0442abc536a",
+  "scripts_dos/script011.bin": "85bc13af13ef2de950c67309f19d4b05bd515769ffd075699d3efd1628419c8e",
+  "scripts_dos/script012.bin": "481aad10323c432b615fbd91aed8166d07d3d0a95a5377b96613b42a25ca5744",
+  "scripts_dos/script013.bin": "803f3da0780eb84c2bd900f658ff7b804a254064291e3eb3a973892a84c4ea9a",
+  "scripts_dos/script014.bin": "8be192e05d7fd3d00c9e7f1638366c1fdff6053328c65e41111b5aab06b2b5e9",
+  "scripts_dos/script015.bin": "e0cd2c44bd266f65eb2e74b4e65cec4db5207cc3511c8026069da5f07303591a",
+  "scripts_dos/script016.bin": "81bc12d338a1bd006b0c28923240d6f9395f9b23380e24af764854423a7a2ac5",
+  "scripts_dos/script017.bin": "eafa15cc4ae9fe6a723127511c01f4568a75eea2fb60dc9ba6f1b8831a66068a",
+  "scripts_dos/script018.bin": "0d2fb546c905a225f3e4e87fdcf6038a6d2b727712e714665396b68ca42c9814",
+  "scripts_dos/script019.bin": "ab8b89a7ca985974998c91aeba4179ab55268a2ed3bcc9b56bca95cac1c4c803",
+  "scripts_dos/script020.bin": "3ea5a02fccd3656acd5982ea80c6d03ec9252e3628fafc15c497c79742e71afe",
+  "scripts_dos/script021.bin": "ee259964574283910c7fab482dabc85e6be4670069a7f0608b5b32b06bfe6637",
+  "scripts_dos/script022.bin": "c9913206c973c7b83eab68e231c4a40462068d75805f5fbd103390ad378b8d23",
+  "scripts_dos/script023.bin": "cede9b07d8fee7cec3dcfdcddb8885e945d8dafa81474ce80bc9520dfe76e7be",
+  "scripts_dos/script024.bin": "27bbdb9b068b993be86d269297ebb2801d36a873a5d1baf6542d56bb4b0486e2",
+  "scripts_dos/script025.bin": "0e8cba41ff02b81accd5a47c22da33fb2144988cafc470a21a278ece9c2eee12",
+  "scripts_dos/script026.bin": "109eb6170bbcb79df9f5ea744ac640f3257d97e827550a7ea19db8aefa66f521",
+  "scripts_dos/script027.bin": "f87bcfe3ac8dcc2dcb508c5ee4d2269f471c04f44d9b29104b425f989caaa212",
+  "scripts_dos/script028.bin": "8da1a737ea0609b36671f2d7f8d5286c6fe08d545f1e5e2d1741b5e8c40885d0",
+  "scripts_dos/script029.bin": "fe1772f2fab73d97047aae56d3f7d079f006ba4c94917b63e2463c157173c609",
+  "scripts_dos/script030.bin": "f3486d66373c344dcd3e5066a1ae78f00292929347ee5646a1fe34fc5a255f9c",
+  "scripts_dos/script031.bin": "9c7859f939cbe01f510396715dce7c09dc4947d7cf18c42d596c47bc18158113",
+  "scripts_dos/script032.bin": "4b5633955dd6f1ee347db760d65e75350a9193c2c4f2a7c8708693637a508112",
+  "scripts_dos/script033.bin": "946492b477ad4827da65c1af5d3bb7998c0c20ec0099dd14c3f07f03414a5780",
+  "scripts_dos/script034.bin": "a6dd2887184b274697d4b7fc05f66647316cb705b0d6a10407e508cb5afc1279",
+  "scripts_dos/script035.bin": "958301c0c145d3d6eeb89e24004bdfe6b9a9a52316a6e36d66b8ca6ecdd4a0e3",
+  "scripts_dos/script036.bin": "d4719214231e2b24892cd5d87a3c43df021ebaaefb0d2c932c75fbd5beab9cc0",
+  "scripts_dos/script037.bin": "d3ff36ed5031f3e2c406549f2ec47fa3c7d98b5d516e1c3a932480e4f7305435",
+  "scripts_dos/script038.bin": "0b3a205df4ce46cf58dc1ce8c56bcfd1c724c4e30bab19335d3f1ec5f26c5e21",
+  "scripts_dos/script039.bin": "f5d5c70b2445afba5d2114a065c02b2997699608e89d80532f7f2fa34497fc2d",
+  "scripts_dos/script040.bin": "4eebdf2c8841305062300e6834cbc0f8822f1e811c7c9b4b136ecc4306d676f9",
+  "scripts_dos/script041.bin": "de0827f55ab717704c07fd6b27495ea6a9fddeada6cb9b55dbaa253b46addf60",
+  "scripts_dos/script042.bin": "6054ae64596a13afa410d0f2b4269a5fa71448aa4d14cbbf53a137d51408304a",
+  "scripts_dos/script043.bin": "32b6461f99daa5af9033a1326e626fb78f2459b60f6574bcd1a4c6235b166094",
+  "scripts_dos/script044.bin": "293f732b8bb73af0f47489d7d8a840f71563fff62e4a2ec290227de933325554",
+  "scripts_dos/script045.bin": "ed699646fed584d3953b836578a9aad4255a938ed649716055e054f855127222",
+  "scripts_dos/script046.bin": "20a129ac7431d95e74a2f14eefa1c8786ab560e606f5976d7be6a3d447f0e574",
+  "scripts_dos/script047.bin": "51dd18e6c193df12806a3998513833db8c009459afb91933ea12a2d5652f6519",
+  "scripts_dos/script048.bin": "209ab6994fb544a2b4973ca21ce162b0182212298e668717f87256396e94dc1e",
+  "scripts_dos/script049.bin": "beda6e5e0f6e7b75a9b7b8dfbce775339901c61aeda8494ead3a9e01f142ce40",
+  "scripts_dos/script050.bin": "1ac9f53b9a4a8b26b4ca54d9d1c833f169a07316eb2325993bd7d3ac963f98fa",
+  "scripts_dos/script051.bin": "117f157a7639511156444ed5cb6ad9954534782b1cfc85625171318688f8078e",
+  "scripts_dos/script052.bin": "7b94b3755bc76090820a6c94c1e4da43ede55346db719488b67f81e42f109374",
+  "scripts_dos/script053.bin": "84e3726cfd957f5301ddb22f8c3d4f7c1345165f4effa87082f453ed247c2731",
+  "scripts_dos/script054.bin": "c5363107e000860567e3461f552415f17950fa723786070976d8d1718d96f24f",
+  "scripts_dos/script055.bin": "47911c9944b1cb3352409f0a75c203765d446837155851fddc1ecac821359a73",
+  "scripts_dos/script058.bin": "ccdd2fc30390d5868c5e5789d2615c5991c2f424baa039674a6e9e8db117dc82",
+  "scripts_dos/script059.bin": "188bbc60ea250464fb5e4e0b8804c1f6240a1a53cd074a6651c0e3c6e1721326",
+  "scripts_dos/script060.bin": "f56d9c39ba559c42a3a9f267611d820063a5ed1c7146536f21c9621d5c4d9ba4",
+  "scripts_dos/script061.bin": "89d963765247e3aadea76b731acb3a3e7e8e999a5a72b3ed0923e17ee49d384d",
+  "scripts_dos/script062.bin": "323e89a7a4851fa569e52371192363133aa2bcc8a3c663f08cd8271dce169b4b",
+  "scripts_dos/script063.bin": "6134040bf899223844a905f9a41ee0ff0a6c93c6f23aad179824bc796226fed1",
+  "scripts_dos/script064.bin": "5b46f0213b17f4ecea63b9f72f0a8c957dc45c0326df4afbf60335a4cf8e0246",
+  "scripts_dos/script065.bin": "a31d9570973705cc19c8a67f9a63777f91eff55d6a64f940f3b86c0fe9e88142",
+  "scripts_dos/script066.bin": "c61521ecbe9bb11aa1258a23dda9068a952a40c6f9e1c1f075a3e95bfe2a936b",
+  "scripts_dos/script067.bin": "751f0186110eee828ec33c751e0a814423b8c1d8f93e2fa9a57d637a74e246ac",
+  "scripts_dos/script068.bin": "1501d37bcd4a225679df7e4c81551ab7c5da43124aed7d7cdbe03e41d8cd3c32",
+  "scripts_dos/script069.bin": "fa6a86f4b9689d6c005b5d679a6ef4bef5cc6bf8b982abb6870343b09eba1d44",
+  "scripts_dos/script070.bin": "df013999a39cc957fa43824abb095a4ed93205cf2ff5376eec8001f709724bbc",
+  "scripts_dos/script071.bin": "ca6fac781189cbce288e118a512f4fe4f0d6eccf7dfd647939fe5eec37416415",
+  "scripts_dos/script072.bin": "541609ba06f9a8f7e753d13e23202a50ca84a432f276c77177f235266d1ca716",
+  "scripts_dos/script073.bin": "2f4550a44d4ef71e765cf0747b766cb5856d01d32cb273b24a66d4c81e7727e7",
+  "scripts_dos/script074.bin": "6927e8c4252e02245037419bdbf85e53eabd864cadc6acd1f2ad21bc7acf6dde",
+  "scripts_dos/script075.bin": "e57584b0c097ba5264430c9c53bf411d44dfb9096a580e2f123b5791740c6879",
+  "scripts_dos/script076.bin": "35b163569d950b957d2bd966c87a7027ae972e70dfdc0421b3311c78fdb7ab70",
+  "scripts_dos/script077.bin": "01953cff8c48c287c39cb717ee51f9dabeaef4b0f6b7e15841e7604cf07ed7c2",
+  "scripts_dos/script078.bin": "71c8870007c501bf2ecc628742dd3d37afe985bc2e5252ef034674b6f8b5f405",
+  "scripts_dos/script079.bin": "d7fdf3007fa6eed47a5100a81018350ea18a443498dc5d9dd9f5bb9b4e0061f9",
+  "scripts_dos/script080.bin": "e1c92e75fa5205cae97795f813271a9718f01042641043c4d8b78af05edfd40a",
+  "scripts_dos/script081.bin": "7bf6e3743e1f89761fa92d9056d1a2619eb329e81fb82051d7a53ad57e12582e",
+  "scripts_dos/script082.bin": "979ec2a602229d1d571e00a6211bce075ec0ccd0a776feb350706c5eff7a5d40",
+  "scripts_dos/script083.bin": "44e8f5a6db376ceb7aff3b4b59f1383d68214119d45e888a11f144587c378862",
+  "scripts_dos/script084.bin": "d5ee2703bc0d9ffb626e531c60d6a5dac62c693d01f43fc4eb27877b1cb5d60d",
+  "scripts_dos/script085.bin": "5a7a0012fa71e898bf99491e8e3f5748a2c0ce035572eac22f86391d9e8d1b58",
+  "scripts_dos/script086.bin": "4d514a96ae5b196ef0b52f2cb9ec1c434313b53104c69849a756f0dc8b4932e0",
+  "scripts_dos/script087.bin": "718e23c8b6b737379b7915c6b4eead59c1597a45734d93ad53f11637f2cf1737",
+  "scripts_dos/script088.bin": "2f7e825bacfa61a48ac8153834b24930b5b482217f079366873f6ac86b01aa3b",
+  "scripts_dos/script089.bin": "aa23932b67b989c81895729cf3aee4ae1d503031ba4c441363019b57e91c6f0b",
+  "scripts_dos/script090.bin": "3bf5183ca6d9790be560a3fa71c209b089ebba5f3eb8e7cffe18c78b5c0f68df",
+  "scripts_dos/script091.bin": "d56c9a19a501a586f9453632a496c5fb64ff1dd2540828297d2c769f470c3397",
+  "scripts_dos/script092.bin": "499e3d5e686f686ced044445553076e58812547e63a90e26a3899819c1b69d67",
+  "scripts_dos/script093.bin": "6e9736eba6c462440308678dc0dc336a7c36730eab6d1afdc01bae8daaaf5719",
+  "scripts_dos/script094.bin": "b8db5dbf5b9cbb49fe983261a9c72a529fe6ca65fe4a188a09ccbe5992c37395",
+  "scripts_dos/script095.bin": "f45a24f62c0773c81f1ca65fb02daf29fdc40f4b9442faeaea10a0c9a60b5e8b",
+  "scripts_dos/script096.bin": "535149a1a37ffc9d92cc06d45e14c2b63e4e0ae4c1f371189df69b865dab585c",
+  "scripts_dos/script097.bin": "3d66e91408c61213105af4296d7ddaa63b3fd4337fed4bb32738f7f3410f626e",
+  "scripts_dos/script098.bin": "f9ebf077b43f2c4f562907bbb8bda7837cfe3ecdbd07d89bcd6a522ce90e512e",
+  "scripts_dos/script099.bin": "4fbdaf0a24634ee541e917b266b77e2133150c482aaee3a788cfdfa3394f834e",
+  "scripts_dos/script100.bin": "5f1d76201259e8c113f841254bdee64e518808a69ee35a0944f5fe171e9d6727",
+  "scripts_dos/script101.bin": "0833aba11e96dbe3b4d52be235c2a3d39182446b7bbc058c17d61b8128eb235e",
+  "scripts_dos/script102.bin": "163bb16ff91fb2555e9ad60a893c2c4860e92fb4c6916b77646e0816642588a6",
+  "scripts_dos/script103.bin": "ffef71034499dfd1930eb26709850eba94887c832c83da124054eeaf4eabb9cd",
+  "scripts_dos/script104.bin": "def8265596a6359dc07c4c354801870d0ab900556a1067d417f114674e1a0654",
+  "scripts_dos/script105.bin": "cb2bb529328727774478468253ef3c9f603a7cc3a2bdbb6e78baf476c17d839e",
+  "scripts_dos/script106.bin": "989d94bd5322694e2684264285c30905a71e7dadcf43ff93cef1258624441d8b",
+  "scripts_dos/script107.bin": "b89dfb11ae9b7924494fcaa5a05a69afb69f162260dcc6fd51f04b7c373edaec",
+  "scripts_dos/script108.bin": "2a9584a99b81fc995769a34fec02ad542aaa4a23b771c56b7b11875cbfaa20fb",
+  "scripts_dos/script109.bin": "a616e4a30137c0bf52508053ad8417777b676999536990db523073ab40722781",
+  "scripts_dos/script110.bin": "5a74f28c164c6243b8dbc294509c6bae28232ee77830a05e2df9f863ecfaa9be",
+  "scripts_dos/script111.bin": "b06290e84517cef2481ec95a1f1caa26d6295f461174cc398d06a2ae5ce8d671",
+  "scripts_dos/script112.bin": "40380267e555bc32f985562b5ee4ebd1609180de26ca1bb27ee2c7aec3704106",
+  "scripts_dos/script113.bin": "f6a4257e2764691715a28325492f743b81273ef5f86d810baf417a5230941b50",
+  "scripts_dos/script114.bin": "ce7b84858e467d32f15dac013580a5415ecb3e2159b66faae5a11387b4c54a06",
+  "scripts_dos/script115.bin": "c7cf128c0ab83e611bf83260a661514b381ae1cd4e3b3e1df366cadc39ef92f4",
+  "scripts_dos/script116.bin": "804ca82e01e677425e00ca7ed2461fee5942405b8feec412bd95156204027b18",
+  "scripts_dos/script117.bin": "40026068ed7c8c6a668b7c0275b5bad7324044cb1dbfaac8b5f593caf4d34f9a",
+  "scripts_dos/script118.bin": "ebe8a84ee50a38352ba487781607af702e2a76385f909efd608f0cb07e321932",
+  "scripts_dos/script119.bin": "0c87eb35cbd3bf4b7b1ad2f4ed11c4ce9c15924469f22309611dc4b31fbe1b04",
+  "scripts_dos/script120.bin": "8ad538a76842a371d0b2afb4f7800bd63db34db16419f2e0c8f3e545076b82d5",
+  "scripts_dos/script121.bin": "6a71331ddb5da26eae07ef25907b18e1d8e8b1b68ee4591f8c62f0afcc95904a",
+  "scripts_dos/script122.bin": "ae19fbde6254d0fda247aae9ba19b7222587dbf22ee1c8c0430bcfa5c0d15ff3",
+  "scripts_dos/script123.bin": "97fb47a82229695a4f8ff2abb37da04e8faac8a583ec4fe9910a81b7a1d05f95",
+  "scripts_dos/script124.bin": "50a58984918e3e923badea30bb3a766ebded4aef07dcc8d7371c027f4a941b65",
+  "scripts_dos/script125.bin": "a54c9457779f1df6d6996f3c21fdc30903172fa2c40b217efb4c2f17446bce2b",
+  "scripts_dos/script126.bin": "e4de7188d5b06646c604b8ff54e5fb4be21151145169706093d95ed5c404677c",
+  "scripts_dos/script127.bin": "12d0b6de56abcea195f4659d4697bedc087332ca3b8d455d12b267b2e70851a5",
+  "scripts_dos/script128.bin": "da17d9c05b0adb4b9d8c55a059207e16694f5c83acaa906dc650e36cabde8919",
+  "scripts_dos/script129.bin": "7f7907c06401336e85b9b83de6ba1244d7d4dc432a2dd33213e2bbf215538c31",
+  "scripts_dos/script130.bin": "441b15cb74aa50332eef8103b478a446882b691cb4af6d81dbbb7288b3715f66",
+  "scripts_dos/script131.bin": "fc6897fa5861dfe76a8a5a6dff8b9576f0776eb218051eb79b741c52a938d726",
+  "scripts_dos/script132.bin": "6d9135f194c1739e38e5ebb2239c8038373cd07f56745c197a1ed9c9f976e768",
+  "scripts_dos/script133.bin": "e44138c6a371e66401999f44d18e976ac17af19a4148e7b9b54aad2e2dd8d614",
+  "scripts_dos/script134.bin": "1ff72037606befa1ba156a8cee68e3826ee9440605d63157f5a64725dd6d27b7",
+  "scripts_dos/script135.bin": "15368eb4e5b7e1660f654feb9ef837d7e3bb591a1fdb1fe892617ceaeba7c550",
+  "scripts_dos/script136.bin": "1322cfe4fd20e0972b01fc162c99ddff6029cca3777daee8cb98af4132fa4cc4",
+  "scripts_dos/script137.bin": "260a8fecdd6242f68b8cac996e8c4d513d3bb22ad3cf1ad14add712ae141bb37",
+  "scripts_dos/script138.bin": "12107272c178b6dca77903917a463925715a8b66a5af9c87e518c314963c138a",
+  "scripts_dos/script139.bin": "0eef1f90b1d0b0af78ff527eb412f1f08a4a06e8213590798e83014ebd491e88",
+  "scripts_dos/script140.bin": "134166622919fe471573fa9c37555a9fd7c020a45f2e7e9245e5a10528bed3f1",
+  "scripts_dos/script141.bin": "bc5aa622fe60cea7b6c7bf88c918e997b992e2f846f0fb0bc748f5a607a30834",
+  "scripts_dos/script142.bin": "de51d0b617ee790b4f0820b7aeed7f07c227cb1d43ca9716a5707619dc01aeb5",
+  "scripts_dos/script143.bin": "35306e727e481afec56d0607d7048fa4984193c42be8cb7fa1eed95f51d06142",
+  "scripts_dos/script144.bin": "0233a69e0c743eacbd6ccfc008fb13097236e3d7a4ea6ca1f1550300ab7cccd9",
+  "scripts_dos/script145.bin": "fe4abdb3659cb785c05c9703a0da7a7b0ca000ccb0bed22d472a2101727ce023",
+  "scripts_dos/script146.bin": "5b8f4ff2d5ef6cbd2ef2899a1c4272b62870831ce22f9b9b0d3479a799393fbc",
+  "scripts_dos/script147.bin": "0df5f4cad53bb9138582bff8f08c0ce6befd99a8e048be11b45b0f951498990c",
+  "scripts_dos/script148.bin": "f0a959a6261ea9508c8670560aa40b4a5ceab073b6532991a8ee5acd994c68ed",
+  "scripts_dos/script149.bin": "28a7a44799d2e8ce6eed301fbfecee20f8bfabaf215715d3e618ef1396f76c17",
+  "scripts_dos/script150.bin": "417f8c98790e246d089ba43df6fc02addb38b208aee436e80ae1f80da6d7ca18",
+  "scripts_dos/script151.bin": "07b58438ea7799ea69e871814e37012ca07a525de5770d388f771c2b40cbbce9",
+  "scripts_dos/script152.bin": "f7b80cef0a8ff561be642b647348e852723d24227e2bdb1c956ef0443e694bba",
+  "scripts_dos/script153.bin": "a99835c31b2eb7bd0171843ee194ca03b4219b5b4129705c7def2eab567c3d71",
+  "v2_opcodes.json": "a0673219fc34ea5fb3426f9853c043fbde64f78e995c8e1132b68dd8fbe29bba"
+ },
+ "cart": {
+  "sha256": "5e2065c00b1a7e8a95c2c2103baac39cc8f95f6d792d71cc48667d91d96ffc04",
+  "pages": [
+   "e524755b6094f7381e5c2cd209d2084cc6dd5b386dc66395e7fb0d586a48d9be",
+   "fe5eb7637581d2c62ce5b280160750769206c12a621ae056aaaaa83cf0e7bea1",
+   "e66e41eec22b463a5e7adcdbbec174f6b7a5742c66fb4e28f44b1761b3c00ff1",
+   "f8df66cfb5b3d6184415866d4ba45739f2729a3cb44de233e697f459abbc2e7f",
+   "ad323994ba88b44e3de88bb19640ac5857d22761973180ac370cf834e03d9184",
+   "d4528c8c18401ce1c9a3b5b25e2d3724a031c041a12d8eae8375e963434e7383",
+   "53e7be4c2b7e4d3c667d03407792a6b082723f60be2acd564f54a113b6e84b21",
+   "50be809bd6b1e1ea4b2f0baa6cbe718ba8df1dc6ff57060c59d78a51bcd522c6",
+   "16efe99d18f70d30871daaf8e0820c1453ce6053bd56b619aea025d7d9a6ffae",
+   "9318cb35688f51e291a0e00735a9d1754c869f199fffae2737c2cca90d3f23d0",
+   "419867aad903f13f166f3d543b86def7e9188744d206d548c45ecaa5e66d3e59",
+   "f03927d9c585b3bbdd2d2326835860cb1af23b4bee346b93e8a1d1b8092dab9d",
+   "bf8b44e877e6d9aba8ed50bd512d4df8306cc4de1d3288b9e3ff8cd726181055",
+   "d972c8b28a5580859bd5b12cd64247e708382c7bfd892d5b826762d3eebd4457",
+   "acd8e373b2c400e32eee48cbe61947936b70bc69172e1bfd278b678450b7f1af",
+   "4c3c4e904dc10559c12ea2a9d95d1f94e7c3894d4da2b2ea75be17882130ff1e",
+   "b5c395035f5be1038805eb63d254eb72917cc675ebc82176bab97d30ae76ce34",
+   "3d06b66feceb39ce331afd27dabf3a432d059ef00e41069519e0ce13878186eb",
+   "0a92f0a450eb7c076bd7df39a9d6592337bf95631c7ab3b3d1628d4c5bba49bf",
+   "e66078e4639aeb9c2c1d280a0ea99ed39a62c5e2a4dedbacdf5fefcbde7f63f9",
+   "9a90692b7d3da0e875fee5b500b221a681d97dfc48318f15402928a4471375de",
+   "ac9a65f03370090abd4a6226eba6b7c5de98336a3aa12b4880449eb983dfd40c",
+   "a8b27b778c04a84a9cac02e9ea6525b607538f5b76311e770638519f39b7b67e",
+   "9a7ad7314d9471c9ee2b0d188ce2fb84b6c297473a982a3508d01f4890903c3d",
+   "99fb891715b6c93096b44cc288b949f1621213bd6d213d035aba4a543577751c",
+   "bfe15bf52480e5219ddff3116dfe20b4358a736822e79c5304e8d9465f033d21",
+   "477769439ba3b1760572579e623b3a6a5900cc31a2d014cf9713e5edc2a0c769",
+   "61c99f96abef28dc6c29d769c47e741ffb8d188c4b05dc594e572fafa317ac36",
+   "7605a43ee89f668964b29193b1ececf360ab49b3b49cde5771c24c7f671ad7e3",
+   "2fa115e07726b5f77ae8aa5f3fda22ddc22efdcc7cf203b419b915b5025c6570",
+   "7da3925b9a6aa0464009cf040616c2f2e1ed2d9cfbef5632b6ee36d44c5513d0",
+   "09888f142089a1279d565c5de16c4936b09b7a115c24c3cbeb55cd4b0e4b2986"
+  ],
+  "build_id": 20796,
+  "note": "the release tree exported from the maintainer's tree by tools/export_patch.py: the cart this tree's ./patch_cart.sh builds from the accepted DOS release"
+ }
+}

@@ -1,0 +1,2120 @@
+{
+ "0": {
+  "handler": "o5_stopObjectCode",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "1": {
+  "handler": "o2_putActor",
+  "operands": [
+   "vbyte",
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "2": {
+  "handler": "o5_startMusic",
+  "operands": [
+   "rbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "3": {
+  "handler": "o5_getActorRoom",
+  "operands": [
+   "rbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "4": {
+  "handler": "o2_isGreaterEqual",
+  "operands": [
+   "vbyte",
+   "vword"
+  ],
+  "jumps": true,
+  "dynamic": false
+ },
+ "5": {
+  "handler": "o2_drawObject",
+  "operands": [
+   "vword",
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "6": {
+  "handler": "o2_getActorElevation",
+  "operands": [
+   "rbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "7": {
+  "handler": "o2_setStateIntrinsicOn",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "8": {
+  "handler": "o5_isNotEqual",
+  "operands": [
+   "vbyte",
+   "vword"
+  ],
+  "jumps": true,
+  "dynamic": false
+ },
+ "9": {
+  "handler": "o5_faceActor",
+  "operands": [
+   "vbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "10": {
+  "handler": "o2_assignVarWordIndirect",
+  "operands": [
+   "rbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "11": {
+  "handler": "o2_setObjPreposition",
+  "operands": [
+   "vword",
+   "byte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "12": {
+  "handler": "o2_resourceRoutines",
+  "operands": [
+   "vbyte",
+   "byte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "13": {
+  "handler": "o5_walkActorToActor",
+  "operands": [
+   "vbyte",
+   "vbyte",
+   "byte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "14": {
+  "handler": "o2_putActorAtObject",
+  "operands": [
+   "vbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "15": {
+  "handler": "o2_ifStateIntrinsicOn",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "16": {
+  "handler": "o5_getObjectOwner",
+  "operands": [
+   "rbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "17": {
+  "handler": "o5_animateActor",
+  "operands": [
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "18": {
+  "handler": "o2_panCameraTo",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "19": {
+  "handler": "o2_actorOps",
+  "operands": [
+   "vbyte",
+   "vbyte",
+   "byte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "20": {
+  "handler": "o5_print",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "21": {
+  "handler": "o2_actorFromPos",
+  "operands": [
+   "rbyte",
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "22": {
+  "handler": "o5_getRandomNr",
+  "operands": [
+   "rbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "23": {
+  "handler": "o2_setStateTouchable",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "24": {
+  "handler": "o5_jumpRelative",
+  "operands": [],
+  "jumps": true,
+  "dynamic": false
+ },
+ "25": {
+  "handler": "o2_doSentence",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "26": {
+  "handler": "o5_move",
+  "operands": [
+   "rbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "27": {
+  "handler": "o2_setBitVar",
+  "operands": [
+   "word",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "28": {
+  "handler": "o5_startSound",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "29": {
+  "handler": "o2_ifClassOfIs",
+  "operands": [
+   "vword",
+   "vbyte"
+  ],
+  "jumps": true,
+  "dynamic": false
+ },
+ "30": {
+  "handler": "o2_walkActorTo",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "31": {
+  "handler": "o2_ifStateTouchable",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "32": {
+  "handler": "o5_stopMusic",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "33": {
+  "handler": "o2_putActor",
+  "operands": [
+   "vbyte",
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "34": {
+  "handler": "o4_saveLoadGame",
+  "operands": null,
+  "jumps": false,
+  "dynamic": true
+ },
+ "35": {
+  "handler": "o2_getActorY",
+  "operands": [
+   "rbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "36": {
+  "handler": "o2_loadRoomWithEgo",
+  "operands": [
+   "vword",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "37": {
+  "handler": "o2_drawObject",
+  "operands": [
+   "vword",
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "38": {
+  "handler": "o5_setVarRange",
+  "operands": [
+   "rbyte",
+   "byte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "39": {
+  "handler": "o2_setStateLocked",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "40": {
+  "handler": "o5_equalZero",
+  "operands": [],
+  "jumps": true,
+  "dynamic": false
+ },
+ "41": {
+  "handler": "o2_setOwnerOf",
+  "operands": [
+   "vword",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "42": {
+  "handler": "o2_addIndirect",
+  "operands": [
+   "rbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "43": {
+  "handler": "o5_delayVariable",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "44": {
+  "handler": "o2_assignVarByte",
+  "operands": [
+   "rbyte",
+   "byte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "45": {
+  "handler": "o2_putActorInRoom",
+  "operands": [
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "46": {
+  "handler": "o2_delay",
+  "operands": [
+   "byte",
+   "byte",
+   "byte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "47": {
+  "handler": "o2_ifStateLocked",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "48": {
+  "handler": "o3_setBoxFlags",
+  "operands": [
+   "vbyte",
+   "byte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "49": {
+  "handler": "o2_getBitVar",
+  "operands": [
+   "rbyte",
+   "word",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "50": {
+  "handler": "o2_setCameraAt",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "51": {
+  "handler": "o2_roomOps",
+  "operands": [
+   "vbyte",
+   "vbyte",
+   "byte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "52": {
+  "handler": "o5_getDist",
+  "operands": [
+   "rbyte",
+   "vword",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "53": {
+  "handler": "o2_findObject",
+  "operands": [
+   "rbyte",
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "54": {
+  "handler": "o2_walkActorToObject",
+  "operands": [
+   "vbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "55": {
+  "handler": "o2_setStatePickupable",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "56": {
+  "handler": "o2_isLessEqual",
+  "operands": [
+   "vbyte",
+   "vword"
+  ],
+  "jumps": true,
+  "dynamic": false
+ },
+ "57": {
+  "handler": "o2_doSentence",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "58": {
+  "handler": "o2_subtract",
+  "operands": [
+   "rbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "59": {
+  "handler": "o2_waitForActor",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "60": {
+  "handler": "o5_stopSound",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "61": {
+  "handler": "o2_setActorElevation",
+  "operands": [
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "62": {
+  "handler": "o2_walkActorTo",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "63": {
+  "handler": "o2_ifStatePickupable",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "64": {
+  "handler": "o2_cutscene",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "65": {
+  "handler": "o2_putActor",
+  "operands": [
+   "vbyte",
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "66": {
+  "handler": "o2_startScript",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "67": {
+  "handler": "o2_getActorX",
+  "operands": [
+   "rbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "68": {
+  "handler": "o2_isLess",
+  "operands": [
+   "vbyte",
+   "vword"
+  ],
+  "jumps": true,
+  "dynamic": false
+ },
+ "69": {
+  "handler": "o2_drawObject",
+  "operands": [
+   "vword",
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "70": {
+  "handler": "o5_increment",
+  "operands": [
+   "rbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "71": {
+  "handler": "o2_setStateIntrinsicOff",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "72": {
+  "handler": "o5_isEqual",
+  "operands": [],
+  "jumps": true,
+  "dynamic": false
+ },
+ "73": {
+  "handler": "o5_faceActor",
+  "operands": [
+   "vbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "74": {
+  "handler": "o2_chainScript",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "75": {
+  "handler": "o2_setObjPreposition",
+  "operands": [
+   "vword",
+   "byte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "76": {
+  "handler": "o2_waitForSentence",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "77": {
+  "handler": "o5_walkActorToActor",
+  "operands": [
+   "vbyte",
+   "vbyte",
+   "byte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "78": {
+  "handler": "o2_putActorAtObject",
+  "operands": [
+   "vbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "79": {
+  "handler": "o2_ifStateIntrinsicOff",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "80": {
+  "handler": "o2_pickupObject",
+  "operands": [
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "81": {
+  "handler": "o5_animateActor",
+  "operands": [
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "82": {
+  "handler": "o5_actorFollowCamera",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "83": {
+  "handler": "o2_actorOps",
+  "operands": [
+   "vbyte",
+   "vbyte",
+   "byte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "84": {
+  "handler": "o5_setObjectName",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "85": {
+  "handler": "o2_actorFromPos",
+  "operands": [
+   "rbyte",
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "86": {
+  "handler": "o5_getActorMoving",
+  "operands": [
+   "rbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "87": {
+  "handler": "o2_setStateUntouchable",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "88": {
+  "handler": "o2_beginOverride",
+  "operands": [
+   "byte",
+   "word"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "89": {
+  "handler": "o2_doSentence",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "90": {
+  "handler": "o2_add",
+  "operands": [
+   "rbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "91": {
+  "handler": "o2_setBitVar",
+  "operands": [
+   "word",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "92": {
+  "handler": "o2_dummy",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "93": {
+  "handler": "o2_ifClassOfIs",
+  "operands": [
+   "vword",
+   "vbyte"
+  ],
+  "jumps": true,
+  "dynamic": false
+ },
+ "94": {
+  "handler": "o2_walkActorTo",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "95": {
+  "handler": "o2_ifStateUntouchable",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "96": {
+  "handler": "o2_cursorCommand",
+  "operands": [
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "97": {
+  "handler": "o2_putActor",
+  "operands": [
+   "vbyte",
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "98": {
+  "handler": "o2_stopScript",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "99": {
+  "handler": "o5_getActorFacing",
+  "operands": [
+   "rbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "100": {
+  "handler": "o2_loadRoomWithEgo",
+  "operands": [
+   "vword",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "101": {
+  "handler": "o2_drawObject",
+  "operands": [
+   "vword",
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "102": {
+  "handler": "o5_getClosestObjActor",
+  "operands": [
+   "rbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "103": {
+  "handler": "o2_setStateUnlocked",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "104": {
+  "handler": "o5_isScriptRunning",
+  "operands": [
+   "rbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "105": {
+  "handler": "o2_setOwnerOf",
+  "operands": [
+   "vword",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "106": {
+  "handler": "o2_subIndirect",
+  "operands": [
+   "rbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "107": {
+  "handler": "o2_dummy",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "108": {
+  "handler": "o2_getObjPreposition",
+  "operands": [
+   "rbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "109": {
+  "handler": "o2_putActorInRoom",
+  "operands": [
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "110": {
+  "handler": "o2_dummy",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "111": {
+  "handler": "o2_ifStateUnlocked",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "112": {
+  "handler": "o2_lights",
+  "operands": [
+   "vbyte",
+   "byte",
+   "byte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "113": {
+  "handler": "o5_getActorCostume",
+  "operands": [
+   "rbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "114": {
+  "handler": "o5_loadRoom",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "115": {
+  "handler": "o2_roomOps",
+  "operands": [
+   "vbyte",
+   "vbyte",
+   "byte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "116": {
+  "handler": "o5_getDist",
+  "operands": [
+   "rbyte",
+   "vword",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "117": {
+  "handler": "o2_findObject",
+  "operands": [
+   "rbyte",
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "118": {
+  "handler": "o2_walkActorToObject",
+  "operands": [
+   "vbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "119": {
+  "handler": "o2_setStateUnpickupable",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "120": {
+  "handler": "o2_isGreater",
+  "operands": [
+   "vbyte",
+   "vword"
+  ],
+  "jumps": true,
+  "dynamic": false
+ },
+ "121": {
+  "handler": "o2_doSentence",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "122": {
+  "handler": "o2_verbOps",
+  "operands": [
+   "byte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "123": {
+  "handler": "o2_getActorWalkBox",
+  "operands": [
+   "rbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "124": {
+  "handler": "o5_isSoundRunning",
+  "operands": [
+   "rbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "125": {
+  "handler": "o2_setActorElevation",
+  "operands": [
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "126": {
+  "handler": "o2_walkActorTo",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "127": {
+  "handler": "o2_ifStateUnpickupable",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "128": {
+  "handler": "o5_breakHere",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "129": {
+  "handler": "o2_putActor",
+  "operands": [
+   "vbyte",
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "130": {
+  "handler": "o5_startMusic",
+  "operands": [
+   "rbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "131": {
+  "handler": "o5_getActorRoom",
+  "operands": [
+   "rbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "132": {
+  "handler": "o2_isGreaterEqual",
+  "operands": [
+   "vbyte",
+   "vword"
+  ],
+  "jumps": true,
+  "dynamic": false
+ },
+ "133": {
+  "handler": "o2_drawObject",
+  "operands": [
+   "vword",
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "134": {
+  "handler": "o2_getActorElevation",
+  "operands": [
+   "rbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "135": {
+  "handler": "o2_setStateIntrinsicOn",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "136": {
+  "handler": "o5_isNotEqual",
+  "operands": [
+   "vbyte",
+   "vword"
+  ],
+  "jumps": true,
+  "dynamic": false
+ },
+ "137": {
+  "handler": "o5_faceActor",
+  "operands": [
+   "vbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "138": {
+  "handler": "o2_assignVarWordIndirect",
+  "operands": [
+   "rbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "139": {
+  "handler": "o2_setObjPreposition",
+  "operands": [
+   "vword",
+   "byte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "140": {
+  "handler": "o2_resourceRoutines",
+  "operands": [
+   "vbyte",
+   "byte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "141": {
+  "handler": "o5_walkActorToActor",
+  "operands": [
+   "vbyte",
+   "vbyte",
+   "byte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "142": {
+  "handler": "o2_putActorAtObject",
+  "operands": [
+   "vbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "143": {
+  "handler": "o2_ifStateIntrinsicOn",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "144": {
+  "handler": "o5_getObjectOwner",
+  "operands": [
+   "rbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "145": {
+  "handler": "o5_animateActor",
+  "operands": [
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "146": {
+  "handler": "o2_panCameraTo",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "147": {
+  "handler": "o2_actorOps",
+  "operands": [
+   "vbyte",
+   "vbyte",
+   "byte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "148": {
+  "handler": "o5_print",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "149": {
+  "handler": "o2_actorFromPos",
+  "operands": [
+   "rbyte",
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "150": {
+  "handler": "o5_getRandomNr",
+  "operands": [
+   "rbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "151": {
+  "handler": "o2_setStateTouchable",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "152": {
+  "handler": "o2_restart",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "153": {
+  "handler": "o2_doSentence",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "154": {
+  "handler": "o5_move",
+  "operands": [
+   "rbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "155": {
+  "handler": "o2_setBitVar",
+  "operands": [
+   "word",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "156": {
+  "handler": "o5_startSound",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "157": {
+  "handler": "o2_ifClassOfIs",
+  "operands": [
+   "vword",
+   "vbyte"
+  ],
+  "jumps": true,
+  "dynamic": false
+ },
+ "158": {
+  "handler": "o2_walkActorTo",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "159": {
+  "handler": "o2_ifStateTouchable",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "160": {
+  "handler": "o5_stopObjectCode",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "161": {
+  "handler": "o2_putActor",
+  "operands": [
+   "vbyte",
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "162": {
+  "handler": "o4_saveLoadGame",
+  "operands": null,
+  "jumps": false,
+  "dynamic": true
+ },
+ "163": {
+  "handler": "o2_getActorY",
+  "operands": [
+   "rbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "164": {
+  "handler": "o2_loadRoomWithEgo",
+  "operands": [
+   "vword",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "165": {
+  "handler": "o2_drawObject",
+  "operands": [
+   "vword",
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "166": {
+  "handler": "o5_setVarRange",
+  "operands": [
+   "rbyte",
+   "byte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "167": {
+  "handler": "o2_setStateLocked",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "168": {
+  "handler": "o5_notEqualZero",
+  "operands": [],
+  "jumps": true,
+  "dynamic": false
+ },
+ "169": {
+  "handler": "o2_setOwnerOf",
+  "operands": [
+   "vword",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "170": {
+  "handler": "o2_addIndirect",
+  "operands": [
+   "rbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "171": {
+  "handler": "o2_switchCostumeSet",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "172": {
+  "handler": "o2_drawSentence",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "173": {
+  "handler": "o2_putActorInRoom",
+  "operands": [
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "174": {
+  "handler": "o2_waitForMessage",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "175": {
+  "handler": "o2_ifStateLocked",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "176": {
+  "handler": "o3_setBoxFlags",
+  "operands": [
+   "vbyte",
+   "byte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "177": {
+  "handler": "o2_getBitVar",
+  "operands": [
+   "rbyte",
+   "word",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "178": {
+  "handler": "o2_setCameraAt",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "179": {
+  "handler": "o2_roomOps",
+  "operands": [
+   "vbyte",
+   "vbyte",
+   "byte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "180": {
+  "handler": "o5_getDist",
+  "operands": [
+   "rbyte",
+   "vword",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "181": {
+  "handler": "o2_findObject",
+  "operands": [
+   "rbyte",
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "182": {
+  "handler": "o2_walkActorToObject",
+  "operands": [
+   "vbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "183": {
+  "handler": "o2_setStatePickupable",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "184": {
+  "handler": "o2_isLessEqual",
+  "operands": [
+   "vbyte",
+   "vword"
+  ],
+  "jumps": true,
+  "dynamic": false
+ },
+ "185": {
+  "handler": "o2_doSentence",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "186": {
+  "handler": "o2_subtract",
+  "operands": [
+   "rbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "187": {
+  "handler": "o2_waitForActor",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "188": {
+  "handler": "o5_stopSound",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "189": {
+  "handler": "o2_setActorElevation",
+  "operands": [
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "190": {
+  "handler": "o2_walkActorTo",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "191": {
+  "handler": "o2_ifStatePickupable",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "192": {
+  "handler": "o2_endCutscene",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "193": {
+  "handler": "o2_putActor",
+  "operands": [
+   "vbyte",
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "194": {
+  "handler": "o2_startScript",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "195": {
+  "handler": "o2_getActorX",
+  "operands": [
+   "rbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "196": {
+  "handler": "o2_isLess",
+  "operands": [
+   "vbyte",
+   "vword"
+  ],
+  "jumps": true,
+  "dynamic": false
+ },
+ "197": {
+  "handler": "o2_drawObject",
+  "operands": [
+   "vword",
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "198": {
+  "handler": "o5_decrement",
+  "operands": [
+   "rbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "199": {
+  "handler": "o2_setStateIntrinsicOff",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "200": {
+  "handler": "o5_isEqual",
+  "operands": [],
+  "jumps": true,
+  "dynamic": false
+ },
+ "201": {
+  "handler": "o5_faceActor",
+  "operands": [
+   "vbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "202": {
+  "handler": "o2_chainScript",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "203": {
+  "handler": "o2_setObjPreposition",
+  "operands": [
+   "vword",
+   "byte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "204": {
+  "handler": "o5_pseudoRoom",
+  "operands": [
+   "byte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "205": {
+  "handler": "o5_walkActorToActor",
+  "operands": [
+   "vbyte",
+   "vbyte",
+   "byte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "206": {
+  "handler": "o2_putActorAtObject",
+  "operands": [
+   "vbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "207": {
+  "handler": "o2_ifStateIntrinsicOff",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "208": {
+  "handler": "o2_pickupObject",
+  "operands": [
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "209": {
+  "handler": "o5_animateActor",
+  "operands": [
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "210": {
+  "handler": "o5_actorFollowCamera",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "211": {
+  "handler": "o2_actorOps",
+  "operands": [
+   "vbyte",
+   "vbyte",
+   "byte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "212": {
+  "handler": "o5_setObjectName",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "213": {
+  "handler": "o2_actorFromPos",
+  "operands": [
+   "rbyte",
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "214": {
+  "handler": "o5_getActorMoving",
+  "operands": [
+   "rbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "215": {
+  "handler": "o2_setStateUntouchable",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "216": {
+  "handler": "o5_printEgo",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "217": {
+  "handler": "o2_doSentence",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "218": {
+  "handler": "o2_add",
+  "operands": [
+   "rbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "219": {
+  "handler": "o2_setBitVar",
+  "operands": [
+   "word",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "220": {
+  "handler": "o2_dummy",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "221": {
+  "handler": "o2_ifClassOfIs",
+  "operands": [
+   "vword",
+   "vbyte"
+  ],
+  "jumps": true,
+  "dynamic": false
+ },
+ "222": {
+  "handler": "o2_walkActorTo",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "223": {
+  "handler": "o2_ifStateUntouchable",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "224": {
+  "handler": "o2_cursorCommand",
+  "operands": [
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "225": {
+  "handler": "o2_putActor",
+  "operands": [
+   "vbyte",
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "226": {
+  "handler": "o2_stopScript",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "227": {
+  "handler": "o5_getActorFacing",
+  "operands": [
+   "rbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "228": {
+  "handler": "o2_loadRoomWithEgo",
+  "operands": [
+   "vword",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "229": {
+  "handler": "o2_drawObject",
+  "operands": [
+   "vword",
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "230": {
+  "handler": "o5_getClosestObjActor",
+  "operands": [
+   "rbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "231": {
+  "handler": "o2_setStateUnlocked",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "232": {
+  "handler": "o5_isScriptRunning",
+  "operands": [
+   "rbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "233": {
+  "handler": "o2_setOwnerOf",
+  "operands": [
+   "vword",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "234": {
+  "handler": "o2_subIndirect",
+  "operands": [
+   "rbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "235": {
+  "handler": "o2_dummy",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "236": {
+  "handler": "o2_getObjPreposition",
+  "operands": [
+   "rbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "237": {
+  "handler": "o2_putActorInRoom",
+  "operands": [
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "238": {
+  "handler": "o2_dummy",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "239": {
+  "handler": "o2_ifStateUnlocked",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "240": {
+  "handler": "o2_lights",
+  "operands": [
+   "vbyte",
+   "byte",
+   "byte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "241": {
+  "handler": "o5_getActorCostume",
+  "operands": [
+   "rbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "242": {
+  "handler": "o5_loadRoom",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "243": {
+  "handler": "o2_roomOps",
+  "operands": [
+   "vbyte",
+   "vbyte",
+   "byte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "244": {
+  "handler": "o5_getDist",
+  "operands": [
+   "rbyte",
+   "vword",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "245": {
+  "handler": "o2_findObject",
+  "operands": [
+   "rbyte",
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "246": {
+  "handler": "o2_walkActorToObject",
+  "operands": [
+   "vbyte",
+   "vword"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "247": {
+  "handler": "o2_setStateUnpickupable",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ },
+ "248": {
+  "handler": "o2_isGreater",
+  "operands": [
+   "vbyte",
+   "vword"
+  ],
+  "jumps": true,
+  "dynamic": false
+ },
+ "249": {
+  "handler": "o2_doSentence",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "250": {
+  "handler": "o2_verbOps",
+  "operands": [
+   "byte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "251": {
+  "handler": "o2_getActorWalkBox",
+  "operands": [
+   "rbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "252": {
+  "handler": "o5_isSoundRunning",
+  "operands": [
+   "rbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "253": {
+  "handler": "o2_setActorElevation",
+  "operands": [
+   "vbyte",
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "254": {
+  "handler": "o2_walkActorTo",
+  "operands": [
+   "vbyte"
+  ],
+  "jumps": false,
+  "dynamic": false
+ },
+ "255": {
+  "handler": "o2_ifStateUnpickupable",
+  "operands": [],
+  "jumps": false,
+  "dynamic": false
+ }
+}
