@@ -149,6 +149,16 @@ ENTRY_PC        equ   0x9482              ; GATE B: the window address of the
 OBJ_REDRAW      equ   0x9488              ; GFX-GLITCH step 2: 1 = a script changed
                                           ; a current-room object's state - the
                                           ; band is redrawn at the pass end (a)
+; DARK-ROOMS step B (2026-12-20): the flashlight / lighter window (ScummVM
+; drawFlashlight) - its state in the free bytes after OBJ_REDRAW (inside the
+; save's 0x9000 range); FW_NEW / FW_RD in the free bytes after FLASHL
+FW_ST           equ   0x9489              ; bit 0: the window is on; bit 1: a
+                                          ; render drew window cells (mask due)
+FW_CAM          equ   0x948A              ; the window as drawn: CAM_X,
+FW_BX           equ   0x948B              ; its first band byte (0-79),
+FW_BW           equ   0x948C              ; its width in bytes (xStrips * 2),
+FW_Y            equ   0x948D              ; its first line (0-127),
+FW_H            equ   0x948E              ; its height in lines (yStrips * 8)
 RB_X0           equ   0x94E0              ; GFX-GLITCH step 2b: render_band/obj_pass
 RB_X1           equ   0x94E1              ; cell window (columns X0..X1-1, rows
 RB_Y0           equ   0x94E2              ; Y0..Y1-1); rb_full sets the room's
@@ -283,6 +293,12 @@ ELEV            equ   COSTUMES+16         ; ELEVATION: actors 1-12's signed elev
 PREPO           equ   ELEV+13             ; OBJ-PREP: id word, 0x80 | prep (0 = none)
                                           ; (COSTUMES' spare half: zeroed with it, saved)
 FLASHL          equ   0x96A0              ; flashlight strips (xStrips, yStrips)
+FW_RD           equ   FLASHL + 2          ; DARK-B: 8 B, the block-0 read helper
+                                          ; (copied from ROM by fw_mask)
+FW_NEW          equ   FLASHL + 10         ; DARK-B: 5 B, the window this pass
+                                          ; (FW_CAM .. FW_H's layout)
+FW_STG          equ   FLASHL + 15         ; DARK-B-GLITCH-2 H6: fw_addr's rows - 0
+                                          ; the band, 32 the staging (fw_rowtab_s)
 TRACE           equ   0x96B0              ; two 127-entry trace pages
 SCRIPT          equ   0x98B0              ; FREE since 2026-11-20 (1,872 B):
 SCRIPT_TOP      equ   0xA000              ; the bundle no longer copies here
@@ -578,7 +594,9 @@ obj_line        equ   0xBE17        ; base line of the current cell
 obj_cb          equ   0xBE18        ; byte column of the current cell
 obj_stp         equ   0xBE19        ; strip counter
 obj_cyc         equ   0xBE1A        ; cell row counter
-obj_c           equ   0xBE1B        ; FREE (PERF-ROWS: was obj_rows' char row byte)
+obj_c           equ   0xBE1B        ; obj_strip's cy1, the window's last cell row
+                                    ; + 1 in the strip (DARK-B-GLITCH-2; PERF-ROWS
+                                    ; freed it: was obj_rows' char row byte)
 obj_n           equ   0xBE1C        ; slot count
 obj_pp          equ   0xBE1D        ; picture-plane pointer (word)
 obj_cp          equ   0xBE1F        ; colour-plane pointer (word)
@@ -789,6 +807,9 @@ bpal_lp:
         ld    (KS_AY),a
         xor   a                  ; USERPUT-RESTORE (2026-12-01): the cursor
         ld    (CURST),a          ; and _userPut start off, as the engine's
+ ifdef  PLAYABLE
+        ld    (FW_ST),a          ; DARK-B: no flashlight window (power-on RAM)
+ endif
         ld    (USERPUT),a        ; (scumm.cpp: _cursor.state = _userPut = 0) -
                                   ; the game's own cursorCommand turns them on
                                   ; (script 108 after the intro); was 1, so
@@ -1479,7 +1500,16 @@ ol_rect:
 ; F / HL as the general walk leaves them; SPTR ends at the last cell's (the
 ; walk's: + 80 - written before read by render_band and obj_rows), BC / DE
 ; differ (obj_pass, every caller's next, reads neither).  Staging state.
+; DARK-B (2026-12-20): with the flashlight window on (FW_ST bit 0) the walk
+; is a call: then every cell of the RB_* window outside the light's cells
+; is black (pen 0), and RB_* narrows to the light's cells for obj_pass -
+; each caller's next - so no render, scroll or object redraw lights the
+; dark room.
 rb_ent:
+        ld    a,(FW_ST)
+        rrca
+        jp    c,rb_fw
+rb_walk:
         ld    a,0xFF
         ld    (RB_LC),a
         ld    a,(RB_X0)
@@ -1589,6 +1619,909 @@ ro_s1:  ld    (SPTR),hl
         jp    nz,ro_cell
         ret
         assert (CHARMAP & 0x7FF) == 0
+
+; ==================== DARK-ROOMS step B (2026-12-20): the flashlight window
+; ScummVM drawFlashlight (Zak): with VAR_CURRENT_LIGHTS (var 12) having the
+; flashlight (4) and not the room lights (2), the room is black but for a
+; window xStrips * 8 x yStrips * 8 around the pointer - x = (mouse.x & ~7) -
+; w / 2, y = ((mouse.y - 16) & ~1) - h / 2, clipped to the 320 x 128 view -
+; drawn from the background each pass, its corners rounded by the v1 curve
+; tables.  Here: the band's bytes (a cell = 2 bytes x 8 lines, line +0x800,
+; cell (x, row) at 80 row + 2 x); the light's cells are redrawn when the
+; window moves (render_band + obj_pass, narrowed by rb_fw), then fw_mask
+; blacks their lines outside it and rounds its corners.  Cart page 0; the
+; staging state (rro_rect2's end, every pass the actor core arms it).
+
+; render_band's walk, then the cells outside the light black, RB_* narrowed
+rb_fw:
+        call  rb_walk
+        push  ix
+        call  fw_cells              ; D = c0, E = c1, B = r0, C = r1
+        push  bc
+        push  de
+        ld    ix,0
+        add   ix,sp                 ; (ix+0) c1, (ix+1) c0, (ix+2) r1, (ix+3) r0
+        ld    a,(RB_Y0)
+        ld    b,a
+rfw_y:  ld    a,b
+        ld    hl,RB_Y1
+        cp    (hl)
+        jr    nc,rfw_done
+        ld    a,(RB_X0)
+        ld    c,a
+rfw_x:  ld    a,c
+        ld    hl,RB_X1
+        cp    (hl)
+        jr    nc,rfw_ny
+        ld    a,b
+        cp    (ix+3)
+        jr    c,rfw_out             ; row < r0
+        cp    (ix+2)
+        jr    nc,rfw_out            ; row >= r1
+        ld    a,c
+        cp    (ix+1)
+        jr    c,rfw_out             ; col < c0
+        cp    (ix+0)
+        jr    nc,rfw_out            ; col >= c1
+        ld    hl,FW_ST              ; a light cell drawn: its mask is due
+        set   1,(hl)
+        jr    rfw_nx
+rfw_out:
+        push  bc
+        ld    a,b
+        ld    e,c
+        call  fw_addr
+        call  fw_zc
+        pop   bc
+rfw_nx: inc   c
+        jr    rfw_x
+rfw_ny: inc   b
+        jr    rfw_y
+rfw_done:
+        ld    hl,RB_X0              ; RB_* = RB_* n the light's cells
+        ld    a,(ix+1)
+        cp    (hl)
+        jr    c,rfi_1
+        ld    (hl),a                ; X0 = max(X0, c0)
+rfi_1:  inc   hl
+        ld    a,(ix+0)
+        cp    (hl)
+        jr    nc,rfi_2
+        ld    (hl),a                ; X1 = min(X1, c1)
+rfi_2:  inc   hl
+        ld    a,(ix+3)
+        cp    (hl)
+        jr    c,rfi_3
+        ld    (hl),a                ; Y0 = max(Y0, r0)
+rfi_3:  inc   hl
+        ld    a,(ix+2)
+        cp    (hl)
+        jr    nc,rfi_4
+        ld    (hl),a                ; Y1 = min(Y1, r1)
+rfi_4:  pop   de
+        pop   bc
+        pop   ix
+        ret
+        assert RB_X1 == RB_X0 + 1 && RB_Y0 == RB_X0 + 2 && RB_Y1 == RB_X0 + 3
+
+; the light's cells from FW_*: D = c0, E = c1 (room cells), B = r0, C = r1
+; (rows); none (all 0) when it is empty.  A, HL clobbered.
+fw_cells:
+        ld    a,(FW_BW)
+        or    a
+        jr    z,fwc_none
+        ld    a,(FW_H)
+        or    a
+        jr    z,fwc_none
+        ld    a,(FW_BX)
+        srl   a
+        ld    hl,FW_CAM
+        add   a,(hl)
+        ld    d,a
+        ld    a,(FW_BX)
+        ld    hl,FW_BW
+        add   a,(hl)
+        inc   a
+        srl   a
+        ld    hl,FW_CAM
+        add   a,(hl)
+        ld    e,a
+        ld    a,(FW_Y)
+        rrca
+        rrca
+        rrca
+        and   0x1F
+        ld    b,a
+        ld    a,(FW_Y)
+        ld    hl,FW_H
+        add   a,(hl)
+        add   a,7
+        rrca
+        rrca
+        rrca
+        and   0x1F
+        ld    c,a
+        ret
+fwc_none:
+        ld    de,0
+        ld    b,d
+        ld    c,d
+        ret
+
+; A = row, E = room cell -> HL = 80 row + 2 cell (the cell's first byte,
+; line 0) - in the staging when FW_STG = 32 (H6: + 0xC0A0, fw_rowtab_s).
+; A, D, E clobbered.
+fw_addr:
+        ld    d,e
+        add   a,a
+        ld    l,a
+        ld    a,(FW_STG)
+        add   a,l
+        ld    l,a
+        ld    h,0
+        push  de
+        ld    de,fw_rowtab
+        add   hl,de
+        ld    e,(hl)
+        inc   hl
+        ld    d,(hl)
+        ex    de,hl
+        pop   de
+        ld    e,d
+        ld    d,0
+        add   hl,de
+        add   hl,de
+        ret
+fw_rowtab:
+        dw    0, 80, 160, 240, 320, 400, 480, 560
+        dw    640, 720, 800, 880, 960, 1040, 1120, 1200
+; DARK-B-GLITCH-2 H6: the staging - the main screen's rows 2-17 (0xC0A0 +
+; 80 row), under the room band's split: never shown, the band's layout
+fw_rowtab_s:
+        dw    0xC0A0, 0xC0F0, 0xC140, 0xC190, 0xC1E0, 0xC230, 0xC280, 0xC2D0
+        dw    0xC320, 0xC370, 0xC3C0, 0xC410, 0xC460, 0xC4B0, 0xC500, 0xC550
+        assert fw_rowtab_s == fw_rowtab + 32
+FW_STG_OFF      equ   0xC0A0          ; the staging's offset from the band
+
+; HL = a cell's first byte -> its 8 lines x 2 bytes black.  A, B, HL clobbered.
+fw_zc:
+        ld    b,8
+fwzc_l: ld    (hl),0
+        inc   hl
+        ld    (hl),0
+        dec   hl
+        ld    a,h
+        add   a,8
+        ld    h,a
+        djnz  fwzc_l
+        ret
+
+; D = x0, E = x1 (room cells), B = y0, C = y1 (rows) -> those cells black
+; (an empty rectangle: nothing).  A, HL clobbered; BC, DE kept.
+fw_zrect:
+        ld    a,d
+        cp    e
+        ret   nc
+        ld    a,b
+        cp    c
+        ret   nc
+        push  bc
+fzr_y:  ld    a,d
+fzr_x:  push  af
+        push  bc
+        push  de
+        ld    e,a
+        ld    a,b
+        call  fw_addr
+        call  fw_zc
+        pop   de
+        pop   bc
+        pop   af
+        inc   a
+        cp    e
+        jr    c,fzr_x
+        inc   b
+        ld    a,b
+        cp    c
+        jr    c,fzr_y
+        pop   bc
+        ret
+
+; the window this pass -> FW_NEW (CAM_X, first byte, width, first line,
+; height); empty (0s) without strips.  A, BC, DE, HL clobbered.
+fw_calc:
+        ld    a,(CAM_X)
+        ld    (FW_NEW),a
+        ld    de,(FLASHL)           ; E = xStrips, D = yStrips
+        ld    a,e
+        or    a
+        jr    z,fwk_none
+        ld    a,d
+        or    a
+        jr    nz,fwk_x
+fwk_none:
+        ld    hl,FW_NEW+1
+        ld    b,4
+fwk_z:  ld    (hl),0
+        inc   hl
+        djnz  fwk_z
+        ret
+fwk_x:  ld    hl,(MX)               ; x = (mouse.x & ~7) - w / 2
+        ld    a,l
+        and   0xF8
+        ld    l,a
+        ld    a,e
+        add   a,a
+        add   a,a                   ; xStrips * 4 = w / 2
+        ld    c,a
+        ld    b,0
+        or    a
+        sbc   hl,bc
+        bit   7,h
+        jr    z,fwk_x0
+        ld    hl,0                  ; clipped at the left
+fwk_x0: ld    a,c
+        add   a,a
+        ld    c,a                   ; BC = w
+        push  hl
+        add   hl,bc                 ; x + w
+        ex    de,hl
+        ld    hl,320
+        or    a
+        sbc   hl,de                 ; 320 - (x + w)
+        pop   hl
+        jr    nc,fwk_x1
+        ld    hl,320                ; clipped at the right: 320 - w
+        or    a
+        sbc   hl,bc
+fwk_x1: srl   h                     ; the band byte = x / 4
+        rr    l
+        srl   h
+        rr    l
+        ld    a,l
+        ld    (FW_NEW+1),a
+        ld    a,c
+        rrca
+        rrca
+        and   0x3F
+        ld    (FW_NEW+2),a          ; w / 4 bytes
+        ld    hl,(MY)               ; y = ((mouse.y - 16) & ~1) - h / 2
+        ld    de,-16
+        add   hl,de
+        res   0,l
+        ld    a,(FLASHL+1)
+        add   a,a
+        add   a,a                   ; yStrips * 4 = h / 2
+        ld    c,a
+        ld    b,0
+        or    a
+        sbc   hl,bc
+        bit   7,h
+        jr    z,fwk_y0
+        ld    hl,0                  ; clipped at the top
+fwk_y0: ld    a,c
+        add   a,a
+        ld    c,a                   ; C = h
+        ld    a,l
+        add   a,c
+        jr    c,fwk_yc
+        cp    129
+        ld    a,l
+        jr    c,fwk_y1
+fwk_yc: ld    a,128                 ; clipped at the bottom: 128 - h
+        sub   c
+fwk_y1: ld    (FW_NEW+3),a
+        ld    a,c
+        ld    (FW_NEW+4),a
+        ret
+
+; the end of every redraw pass (rro_rect2): both rectangles consumed - left
+; empty, so a pass run for the window alone (bb_objredraw: FW_ST nonzero)
+; redraws nothing else; the window kept with the lights.  FW_ST: bit 0 on,
+; bit 1 a render drew light cells (the mask due), bit 2 a lights change
+; (h_lights) to check.
+fw_pass:
+        xor   a                     ; H6: fw_addr on the band (fwi_flush's
+        ld    (FW_STG),a            ; staging is never left on)
+        ld    hl,0x00FF             ; (X0, X1) = (0xFF, 0): empty
+        ld    (DIRTY_X0),hl
+        ld    (DIRTY_Y0),hl
+        ld    (DIRTY2_X0),hl
+        ld    (DIRTY2_X0+2),hl
+        ld    hl,FW_ST
+        res   2,(hl)                ; the lights change: checked now
+        ld    a,(VARS+24)
+        and   6
+        cp    4
+        jr    z,fwp_on
+        ld    a,(FW_ST)             ; no flashlight: once off, the band lit again
+        or    a
+        ret   z
+        xor   a
+        ld    (FW_ST),a
+        call  rb_full
+        call  render_band
+        jp    obj_pass
+fwp_on: call  fw_calc
+        ld    a,(FW_ST)
+        rrca
+        jr    nc,fwp_enter
+        ld    hl,FW_NEW
+        ld    de,FW_CAM
+        ld    b,5
+fwp_cmp:
+        ld    a,(de)
+        cp    (hl)
+        jr    nz,fwp_chg
+        inc   hl
+        inc   de
+        djnz  fwp_cmp
+        ld    a,(FW_ST)
+        and   2
+        ret   z                     ; the same window, nothing drew over it
+        jr    fwp_mask
+fwp_chg:
+        ld    a,(FW_CAM)            ; the camera kept: only what changes
+        ld    hl,FW_NEW
+        cp    (hl)
+        jp    z,fwp_inc
+fwp_move:
+        call  fw_cells              ; the old light's cells black
+        call  fw_zrect
+        call  fw_store
+        call  fw_cells              ; the new one's drawn
+        ld    a,d
+        ld    (RB_X0),a
+        ld    a,e
+        ld    (RB_X1),a
+        ld    a,b
+        ld    (RB_Y0),a
+        ld    a,c
+        ld    (RB_Y1),a
+        ld    a,d
+        cp    e
+        jr    nc,fwp_mask           ; (no light: nothing to draw)
+        ld    a,b
+        cp    c
+        jr    nc,fwp_mask
+        ld    a,b                   ; RB_ROW0 = 80 Y0 (render_band's walk)
+        ld    e,0
+        call  fw_addr
+        ld    (RB_ROW0),hl
+        call  render_band
+        call  obj_pass
+        jr    fwp_mask
+fwp_enter:
+        call  fw_store
+        ld    hl,FW_ST
+        ld    (hl),1
+        call  rb_full               ; the whole band: black but the light
+        call  render_band
+        call  obj_pass
+fwp_mask:
+        call  fw_mask
+        ld    hl,FW_ST
+        res   1,(hl)
+        jp    rb_full
+fw_store:
+        ld    hl,FW_NEW
+        ld    de,FW_CAM
+        ld    bc,5
+        ldir
+        ret
+        assert FW_BX == FW_CAM + 1 && FW_BW == FW_CAM + 2 && FW_Y == FW_CAM + 3 && FW_H == FW_CAM + 4
+
+; DARK-B-GLITCH (2026-12-21): a move with the camera kept - drawn so no
+; stage of it shows the whole window: row by row the new light's cells that
+; gain a lit pixel (fwi_need) are redrawn in runs and the row masked at
+; once; the cells the light keeps are left as they are (the mask only
+; darkens); the old light's cells outside the new one go black last.
+; Frame (IX): +0 Oc0, +1 Oc1, +2 OY, +3 OY + OH (the old light), +4 NY,
+; +5 NY + NH (the new), +6 the row, +7 the run's first cell (0xFF: none),
+; +8 Nc0, +9 Nc1, +10 Nr1, +11 the cell, +12 Nr0, +13 Or1, +14 Owx0, +15
+; Owx1 (the old window's bytes, room: it starts and ends at half a cell).
+fwp_inc:
+        push  ix
+        call  fw_cells              ; the old light: D = c0, E = c1
+        ld    a,(FW_Y)
+        ld    c,a
+        ld    a,(FW_H)
+        add   a,c
+        ld    b,a
+        ld    hl,-16
+        add   hl,sp
+        ld    sp,hl
+        ld    ix,0
+        add   ix,sp
+        ld    (ix+0),d
+        ld    (ix+1),e
+        ld    (ix+2),c
+        ld    (ix+3),b
+        ld    a,(FW_CAM)            ; the old window's bytes (room): wx0, wx1
+        add   a,a
+        ld    hl,FW_BX
+        add   a,(hl)
+        ld    (ix+14),a
+        ld    hl,FW_BW
+        add   a,(hl)
+        ld    (ix+15),a
+        call  fw_store
+        call  fw_cells              ; the new: D = c0, E = c1, B = r0, C = r1
+        ld    (ix+8),d
+        ld    (ix+9),e
+        ld    (ix+10),c
+        ld    (ix+12),b
+        ld    (ix+6),b
+        ld    a,(FW_Y)
+        ld    (ix+4),a
+        ld    hl,FW_H
+        add   a,(hl)
+        ld    (ix+5),a
+fwi_r:  ld    a,(ix+6)              ; the new light's rows
+        cp    (ix+10)
+        jr    nc,fwi_old
+        ld    (ix+7),0xFF
+        ld    a,(ix+8)
+        ld    (ix+11),a
+fwi_c:  ld    a,(ix+11)
+        cp    (ix+9)
+        jr    nc,fwi_eor
+        call  fwi_need
+        jr    nc,fwi_skip
+        ld    a,(ix+7)
+        inc   a
+        jr    nz,fwi_nx             ; a run open
+        ld    a,(ix+11)
+        ld    (ix+7),a
+        jr    fwi_nx
+fwi_skip:
+        call  fwi_flush
+fwi_nx: inc   (ix+11)
+        jr    fwi_c
+fwi_eor:
+        call  fwi_flush
+        ld    a,(ix+6)
+        call  fw_mask_row           ; (IX kept)
+        inc   (ix+6)
+        jr    fwi_r
+fwi_old:                            ; the old light's cells outside the new: black
+        ld    a,(ix+3)
+        add   a,7
+        rrca
+        rrca
+        rrca
+        and   0x1F
+        ld    (ix+13),a             ; Or1
+        ld    a,(ix+2)
+        rrca
+        rrca
+        rrca
+        and   0x1F
+        ld    (ix+6),a              ; Or0
+fwo_r:  ld    a,(ix+6)
+        cp    (ix+13)
+        jr    nc,fwi_end
+        ld    a,(ix+0)
+        ld    (ix+11),a
+fwo_c:  ld    a,(ix+11)
+        cp    (ix+1)
+        jr    nc,fwo_nr
+        cp    (ix+8)
+        jr    c,fwo_z               ; left of the new light
+        cp    (ix+9)
+        jr    nc,fwo_z              ; right of it
+        ld    a,(ix+6)
+        cp    (ix+12)
+        jr    c,fwo_z               ; above it
+        cp    (ix+10)
+        jr    c,fwo_nc              ; in it: masked already
+fwo_z:  ld    a,(ix+6)
+        ld    e,(ix+11)
+        call  fw_addr
+        call  fw_zc
+fwo_nc: inc   (ix+11)
+        jr    fwo_c
+fwo_nr: inc   (ix+6)
+        jr    fwo_r
+fwi_end:
+        ld    hl,16
+        add   hl,sp
+        ld    sp,hl
+        pop   ix
+        ld    hl,FW_ST
+        res   1,(hl)
+        jp    rb_full
+; the run [+7, +11) of row +6, if one is open: drawn (render_band +
+; obj_pass, both narrowed to it), closed.  IX kept.
+; DARK-B-GLITCH-2 H6: drawn in the staging (FW_STG = 32: fw_addr's rows,
+; RB_ROW0; obj_rows' row table orw_tab), masked there (fw_mask_run), then
+; copied to the band at once (fw_cpy) - no stage of the run is shown.
+fwi_flush:
+        ld    a,(ix+7)
+        cp    0xFF
+        ret   z
+        ld    (RB_X0),a
+        ld    a,(ix+11)
+        ld    (RB_X1),a
+        ld    a,(ix+6)
+        ld    (RB_Y0),a
+        inc   a
+        ld    (RB_Y1),a
+        ; ZOOM-SWAP shares the staging: bb_freeze shows those rows (split_room
+        ; patched) around rr_objredraw, whose end runs fw_pass - while the view
+        ; is frozen the run is drawn in place (H5), the row's mask follows
+        ld    a,(spr_hi+1)
+        cp    ROOM_SCR>>10 & 0x30
+        jr    nz,fwi_dir
+        ld    a,32
+        ld    (FW_STG),a
+        ld    hl,fw_rowtab_s
+        ld    (orw_tab+1),hl
+        ld    a,(ix+6)
+        ld    e,0
+        call  fw_addr
+        ld    (RB_ROW0),hl
+        push  ix
+        call  render_band
+        call  obj_pass
+        pop   ix
+        ld    a,(ix+6)
+        ld    d,(ix+7)
+        ld    e,(ix+11)
+        call  fw_mask_run           ; (IX kept)
+        xor   a
+        ld    (FW_STG),a
+        ld    hl,ROW80
+        ld    (orw_tab+1),hl
+        ld    a,(ix+6)
+        ld    d,(ix+7)
+        ld    e,(ix+11)
+        ld    (ix+7),0xFF
+        jp    fw_cpy
+fwi_dir:
+        ld    a,(ix+6)
+        ld    e,0
+        call  fw_addr               ; (FW_STG = 0: the band)
+        ld    (RB_ROW0),hl
+        push  ix
+        call  render_band
+        call  obj_pass
+        pop   ix
+        ld    (ix+7),0xFF
+        ret
+
+; H6: A = row, D = c0, E = c1 (room cells) -> those cells' 8 lines copied
+; from the staging (+ FW_STG_OFF) to the band.  H6c: the split handler's
+; mode switch (sf_switch_r) writes MRER_LIVE / the Gate Array itself - the
+; upper ROM back on mid copy, the rest of it read from the cart (H6's garbage
+; line) - so each chunk (<= 16 bytes, ~1.5 lines under DI; the splits'
+; resyncs allow 4) is read with the upper ROM off under DI, MRER_LIVE read
+; fresh and never written (as bb_freeze's copy).  A, BC, DE, HL clobbered.
+fw_cpy:
+        ld    c,a
+        ld    a,e
+        sub   d
+        ret   z
+        ret   c
+        add   a,a
+        ld    b,a                   ; the run's bytes a line
+        ld    a,c
+        ld    e,d
+        push  bc
+        call  fw_addr               ; HL = the band's byte (FW_STG = 0)
+        pop   bc
+        ex    de,hl                 ; DE = the band
+        ld    hl,FW_STG_OFF
+        add   hl,de                 ; HL = the staging
+        ld    c,8
+fcp_l:  push  bc                    ; B = the bytes a line, C = lines left
+        push  hl
+        push  de
+        ld    a,b                   ; the line's bytes left
+fcp_c:  ld    c,16
+        cp    c
+        jr    nc,fcp_n
+        ld    c,a
+fcp_n:  sub   c
+        push  af                    ; left after this chunk (Z: none)
+        ld    a,(MRER_LIVE)
+        or    0x08                  ; the upper ROM off: 0xC000 reads RAM
+        ld    b,GA_PORT >> 8
+        di
+        out   (c),a
+        ld    b,0                   ; BC = the chunk
+        ldir
+        ld    a,(MRER_LIVE)
+        ld    b,GA_PORT >> 8
+        out   (c),a
+        ei
+        pop   af
+        jr    nz,fcp_c
+        pop   de
+        pop   hl
+        ld    a,h
+        add   a,8
+        ld    h,a
+        ld    a,d
+        add   a,8
+        ld    d,a
+        pop   bc
+        dec   c
+        jr    nz,fcp_l
+        ret
+; cell +11 of row +6: CF = it gains a lit pixel - a byte of it outside the
+; old window's bytes, or the new light's lines in the row past the old
+; light's full lines (its corner lines not full where a byte is one of the
+; window's first two or last two: fw_corner).  A, BC, DE clobbered.
+fwi_need:
+        ld    b,(ix+2)              ; [B, C): the old light's full lines
+        ld    c,(ix+3)
+        ld    a,(ix+11)
+        add   a,a
+        ld    e,a                   ; the cell's first byte (room)
+        sub   (ix+14)
+        jr    c,fwn_yes             ; before wx0
+        ld    d,a
+        ld    a,(ix+15)
+        sub   e
+        jr    c,fwn_yes
+        cp    2
+        jr    c,fwn_yes             ; its second byte at wx1 or past
+        cp    4
+        jr    c,fwn_edge            ; a byte in the last two
+        ld    a,d
+        cp    2
+        jr    nc,fwn_rows           ; none in the first two
+fwn_edge:
+        ld    a,b                   ; a first or last column: not its corners
+        add   a,8
+        ld    b,a
+        ld    a,c
+        sub   8
+        ld    c,a
+fwn_rows:
+        ld    a,(ix+6)
+        add   a,a
+        add   a,a
+        add   a,a
+        ld    e,a                   ; 8 row
+        cp    (ix+4)
+        jr    nc,fwn_n0
+        ld    a,(ix+4)              ; n0 = max(NY, 8 row)
+fwn_n0: cp    b
+        ret   c                     ; n0 < the first full line
+        ld    a,e
+        add   a,8
+        cp    (ix+5)
+        jr    c,fwn_n1
+        ld    a,(ix+5)              ; n1 = min(NY + NH, 8 row + 8)
+fwn_n1: ld    d,a
+        ld    a,c
+        cp    d                     ; CF: the last full line + 1 < n1
+        ret
+fwn_yes:
+        scf
+        ret
+
+; the light's cells, line by line: black outside the window's lines and
+; bytes, its corners rounded (the v1 curve tables: one mode-0 pixel a value -
+; 0xAA a byte's left pixel, 0x55 its right).  The reads go through FW_RD
+; (RAM: the lower ROM off for one byte - block 0 lies under this page).
+; Frame (IX): +0 lb0, +1 lb1 (the cells' bytes, room bytes), +2 wx0, +3 wx1
+; (the window's), +4 Y, +5 Y + H, +6 the line, +7 the cells' last line + 1.
+fw_mask:
+        call  fw_rdcp
+        call  fw_cells
+        jr    fwm_go
+; DARK-B-GLITCH-2 H6: row A, cells [D, E) only (a run, in the staging)
+fw_mask_run:
+        push  de
+        push  af
+        call  fw_rdcp
+        pop   af
+        pop   de
+        ld    b,a
+        inc   a
+        ld    c,a
+        jr    fwm_go
+; DARK-B-GLITCH: row A of the light only (a row of its cells)
+fw_mask_row:
+        push  af
+        call  fw_rdcp
+        call  fw_cells
+        pop   af
+        ld    b,a
+        inc   a
+        ld    c,a
+fwm_go: ld    a,d
+        cp    e
+        ret   nc
+        ld    a,b
+        cp    c
+        ret   nc
+        push  ix
+        ld    a,c
+        add   a,a
+        add   a,a
+        add   a,a
+        ld    h,a                   ; +7: 8 r1
+        ld    a,b
+        add   a,a
+        add   a,a
+        add   a,a
+        ld    l,a                   ; +6: 8 r0
+        push  hl
+        ld    a,(FW_Y)
+        ld    l,a
+        ld    a,(FW_H)
+        add   a,l
+        ld    h,a                   ; +5: Y + H, +4: Y
+        push  hl
+        ld    a,(FW_CAM)
+        add   a,a
+        ld    hl,FW_BX
+        add   a,(hl)
+        ld    c,a                   ; +2: wx0
+        ld    hl,FW_BW
+        add   a,(hl)
+        ld    b,a                   ; +3: wx1
+        push  bc
+        ld    a,d
+        add   a,a
+        ld    c,a                   ; +0: lb0
+        ld    a,e
+        add   a,a
+        ld    b,a                   ; +1: lb1
+        push  bc
+        ld    ix,0
+        add   ix,sp
+fwm_l:  ld    a,(ix+6)
+        cp    (ix+7)
+        jr    nc,fwm_end
+        push  af
+        rrca
+        rrca
+        rrca
+        and   0x1F
+        ld    e,0
+        call  fw_addr               ; HL = 80 row
+        pop   af
+        and   7
+        add   a,a
+        add   a,a
+        add   a,a                   ; + 0x800 a line
+        add   a,h
+        ld    h,a
+        ld    a,(ix+6)
+        cp    (ix+4)
+        jr    c,fwm_all             ; above the window
+        cp    (ix+5)
+        jr    nc,fwm_all            ; below it
+        ld    a,(ix+0)
+        ld    c,(ix+2)
+        call  fw_zr                 ; left of it
+        ld    a,(ix+3)
+        ld    c,(ix+1)
+        call  fw_zr                 ; right of it
+        ld    a,(ix+6)
+        sub   (ix+4)                ; t = L - Y: the top corners' row
+        cp    8
+        jr    c,fwm_k
+        ld    a,(ix+5)
+        dec   a
+        sub   (ix+6)                ; Y + H - 1 - L: the bottom corners' row
+        cp    8
+        jr    nc,fwm_nx
+fwm_k:  call  fw_corner
+        jr    fwm_nx
+fwm_all:
+        ld    a,(ix+0)
+        ld    c,(ix+1)
+        call  fw_zr
+fwm_nx: inc   (ix+6)
+        jr    fwm_l
+fwm_end:
+        pop   bc
+        pop   bc
+        pop   bc
+        pop   bc
+        pop   ix
+        ret
+
+; HL = a line's base (the row's first byte + 0x800 line), A = from, C = to
+; (room bytes) -> those bytes black.  HL, C kept; A, B, DE clobbered.
+fw_zr:  cp    c
+        ret   nc
+        ld    e,a
+        ld    a,c
+        sub   e
+        ld    b,a
+        ld    d,0
+        push  hl
+        add   hl,de
+fwzr_l: ld    (hl),0
+        inc   hl
+        djnz  fwzr_l
+        pop   hl
+        ret
+
+; HL = the line's base, A = the corner row (0-7) -> the window's first two
+; bytes AND fw_fwd's row, its last two AND fw_bkw's.  HL kept.
+fw_corner:
+        add   a,a
+        ld    e,a
+        ld    d,0
+        push  de
+        ld    a,(ix+2)
+        push  hl
+        ld    hl,fw_fwd
+        call  fwc_two
+        pop   hl
+        pop   de
+        ld    a,(ix+3)
+        sub   2
+        push  hl
+        ld    hl,fw_bkw
+        call  fwc_two
+        pop   hl
+        ret
+; (the line's base on the stack above the return; HL = a table, DE = the
+; row's offset, A = the first byte) -> two bytes masked
+fwc_two:
+        add   hl,de
+        ld    c,(hl)
+        inc   hl
+        ld    b,(hl)                ; C = the first byte's mask, B = the second's
+        pop   de                    ; the return
+        pop   hl                    ; the line's base
+        push  hl
+        push  de
+        push  bc
+        push  af
+        call  fw_and
+        pop   af
+        pop   bc
+        inc   a
+        ld    c,b
+        jp    fw_and
+; HL = the line's base, A = the byte, C = the mask -> that byte AND C (read
+; with the lower ROM off).  HL, C kept; A, B, DE clobbered.
+fw_and: push  hl
+        ld    e,a
+        ld    d,0
+        add   hl,de
+        ld    b,GA_PORT >> 8
+        di                          ; H6c: MRER_LIVE read under DI (a split's
+        ld    a,(MRER_LIVE)         ; mode switch rewrites it; FW_RD's ei
+        ld    d,a                   ; ends the window)
+        or    0x0C                  ; both ROMs off (H6: the staging, block 3)
+        call  FW_RD                 ; E = the byte
+        ld    a,e
+        and   c
+        ld    (hl),a
+        pop   hl
+        ret
+fw_rdcp:                            ; the read helper into RAM
+        ld    hl,fw_rd_src
+        ld    de,FW_RD
+        ld    bc,fw_rd_len
+        ldir
+        ret
+; the read helper, copied to RAM (FW_RD): the lower ROM off for one byte
+fw_rd_src:
+        di
+        out   (c),a
+        ld    e,(hl)
+        out   (c),d
+        ei
+        ret
+fw_rd_len       equ   $ - fw_rd_src
+; ScummVM v1FwdCurveData / v1BkwdCurveData as mode-0 byte masks: a row =
+; the window's first (or last) two bytes; rows from the top (bottom: mirrored)
+fw_fwd: defb  0x00,0x00, 0x00,0x55, 0x00,0xFF, 0x00,0xFF
+        defb  0x55,0xFF, 0x55,0xFF, 0x55,0xFF, 0xFF,0xFF
+fw_bkw: defb  0xAA,0x00, 0xFF,0x00, 0xFF,0x00, 0xFF,0xAA
+        defb  0xFF,0xAA, 0xFF,0xAA, 0xFF,0xFF, 0xFF,0xFF
 ; RRO-LIST: obj_pass's entry - record 0's entry (&m - 3(m + n)) into
 ; obj_slot's ld hl (olb_hl+1, obj_pass's RAM block), once a pass over the
 ; records.  A, DE, HL clobbered.
@@ -1858,29 +2791,9 @@ map_len:
         rl    b
         ret
 
-; carry = the object's cell (obj_stp, obj_cyc) lies outside the window.
-; A, HL clobbered.
-obj_clip:
-        ld    a,(obj_col)
-        ld    hl,obj_stp
-        add   a,(hl)
-        ld    hl,RB_X0
-        cp    (hl)
-        ret   c
-        ld    hl,RB_X1
-        cp    (hl)
-        ccf
-        ret   c
-        ld    a,(obj_row)
-        ld    hl,obj_cyc
-        add   a,(hl)
-        ld    hl,RB_Y0
-        cp    (hl)
-        ret   c
-        ld    hl,RB_Y1
-        cp    (hl)
-        ccf
-        ret
+; (obj_clip, GFX-GLITCH step 2b's per-cell window test, went with
+; DARK-B-GLITCH-2 H5: obj_strip walks only the window's columns - PERF-STRIP
+; - and, in them, only its cell rows, so no cell it reaches lies outside.)
 
  endif
  if     RENDER_EN
@@ -1920,8 +2833,8 @@ KMAP:
 ; rendering build since CART-COMPRESS (2026-11-26: page 0 needs the room
 ; unpacker; the other builds were the PLAYABLE ones' layout minus this).
 band_verbs      equ   0x2C00
-font8:
-        incbin "build/font8.bin"   ; the game's 8x8 font, 96 glyphs (draw_text)
+; FONT-OUT (2026-12-22): font8 (the game's 8x8 font, 96 glyphs, draw_text)
+; is in the art bank too (tools/mkbank1.py: font8 / FONT_PAGE, rooms_art.inc)
  if     RENDER_EN
 ; CART-COMPRESS (2026-11-26; HYPOTHESES CART-COMPRESS): the room load.  HL =
 ; the room's packed resource in the window (ROOM_OFF), DE = RES (bank 4 at
@@ -3330,20 +4243,53 @@ obj_cb_nw:
         ld    a,c
 obj_cb_wd:
         ld    (obj_cb),a
-        ld    hl,(OC_BASE)
-        ld    a,(obj_stp)
-        ld    e,a
-        ld    d,0
-        add   hl,de
-        ld    (obj_pp),hl          ; picture pointer = base + strip
-        ld    hl,(obj_cpb)
-        ld    a,(obj_stp)
-        ld    e,a
-        ld    d,0
-        add   hl,de                ; colour pointer = base + strip
-        ld    (obj_cp),hl
+        ; DARK-B-GLITCH-2 H5 (2026-12-22): only the strip's cell rows inside
+        ; the window [RB_Y0, RB_Y1) are walked - cy0 = max(0, Y0 - row) to
+        ; cy1 = min(hc, Y1 - row) (obj_c) - the others obj_clip dropped
+        ; anyway, each after its pen lookup (a flashlight run is one row)
+        ld    a,(obj_row)
+        ld    b,a                  ; B = the object's first cell row
+        ld    a,(RB_Y1)
+        sub   b
+        jp    c,obj_snext          ; the window ends above the object
+        jp    z,obj_snext
+        ld    hl,obj_hc
+        cp    (hl)
+        jr    c,ost_e
+        ld    a,(hl)
+ost_e:  ld    (obj_c),a            ; cy1
+        ld    a,(RB_Y0)
+        sub   b
+        jr    nc,ost_s
         xor   a
+ost_s:  ld    hl,obj_c             ; A = cy0
+        cp    (hl)
+        jp    nc,obj_snext         ; the window starts below the object
         ld    (obj_cyc),a
+        ld    c,a
+        add   a,b
+        add   a,a
+        add   a,a
+        add   a,a
+        ld    (obj_line),a         ; (row + cy0) * 8
+        ld    a,(obj_wc)
+        ld    e,a
+        ld    d,0
+        ld    a,(obj_stp)
+        ld    l,a
+        ld    h,d
+        inc   c
+ost_m:  dec   c
+        jr    z,ost_md
+        add   hl,de
+        jr    ost_m
+ost_md: ex    de,hl                ; DE = strip + cy0 x wc
+        ld    hl,(OC_BASE)
+        add   hl,de
+        ld    (obj_pp),hl          ; picture pointer = base + strip + cy0 wc
+        ld    hl,(obj_cpb)
+        add   hl,de                ; colour pointer = base + strip + cy0 wc
+        ld    (obj_cp),hl
 obj_cy:
         ; patch FL[3]/FR[3] with the cell's colour-3 pen
         ld    hl,(obj_cp)
@@ -3390,18 +4336,17 @@ obj_cy:
         ld    hl,(obj_cp)
         add   hl,de
         ld    (obj_cp),hl
-        call  obj_clip              ; GFX-GLITCH step 2b: a cell outside the
-        call  nc,obj_rows           ; window is skipped (the pointers above
-                                    ; already advanced; the line below does)
+        call  obj_rows              ; (inside the window: H5's rows, PERF-STRIP's
+                                    ; columns - was obj_clip's per-cell test)
         ld    a,(obj_line)          ; base line advances by 8 per cell row,
         add   a,8                   ; after the rows, not before (pre-increment
         ld    (obj_line),a          ; drew every row 8 lines too low)
         ld    a,(obj_cyc)
         inc   a
         ld    (obj_cyc),a
-        ld    hl,obj_hc
+        ld    hl,obj_c             ; DARK-B-GLITCH-2: cy1 (was obj_hc)
         cp    (hl)
-        jp    c,obj_cy             ; cy < hc
+        jp    c,obj_cy             ; cy < cy1
 obj_snext:
         ld    a,(obj_stp)
         inc   a
@@ -3447,7 +4392,8 @@ obj_rows:
         and   0x3E                 ; (line >> 3) * 2: ROW80's word
         ld    e,a
         ld    d,0
-        ld    hl,ROW80
+orw_tab:
+        ld    hl,ROW80              ; (H6: fw_rowtab_s while fwi_flush stages)
         add   hl,de
         ld    a,(obj_cb)
         add   a,(hl)
@@ -7346,6 +8292,10 @@ h_lights:
         or    a
         jr    nz,hlig_c1
         ld    (VARS+24),bc          ; c == 0: VAR_CURRENT_LIGHTS = a
+ ifdef  PLAYABLE
+        ld    hl,FW_ST              ; DARK-B: the flashlight window checked
+        set   2,(hl)                ; at the next redraw pass (fw_pass)
+ endif
         jr    hlig_done
 hlig_c1:
         dec   a
@@ -7990,6 +8940,10 @@ main_len        equ   main_end-main
         assert DLG_NUM + 16 <= SCRIPT       ; H4: the digit buffer, the trace tail
         assert (ON_BUF >> 8) == (IBUF >> 8) ; (the bridges return their low bytes)
         assert FLASHL + 2 <= TRACE
+ ifdef  PLAYABLE                         ; DARK-B: the window's code is PLAYABLE only
+        assert FW_NEW + 5 <= FW_STG && FW_STG < TRACE && FW_RD + fw_rd_len <= FW_NEW
+        assert FW_H < RB_X0 && FW_H < SPAGE_TAB      ; 0x9489-0x948E
+ endif
         assert SBASE + BUNDLE_LEN <= 0x3FF0   ; read in place from bank 1
                                               ; (below the blob pointer table)
  else
@@ -11586,9 +12540,11 @@ snd_tick:
 ; ZOOM-SWAP (2026-11-22): rr_objredraw with the view frozen around a large
 ; window (bb_freeze decides, in the actor core)
 bb_objredraw:
-        ld    a,(OBJ_REDRAW)
-        or    a
-        ret   z
+        ld    a,(FW_ST)             ; DARK-B: the flashlight window (on, or a
+        ld    hl,OBJ_REDRAW         ; lights change to check) runs the pass
+        or    (hl)                  ; too - fw_pass at its end (rects empty:
+        ret   z                     ; fw_pass leaves them so)
+        ld    (hl),a
         ld    hl,bb_freeze
         call  snd_b1
         call  rr_objredraw

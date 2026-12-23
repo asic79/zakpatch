@@ -13,6 +13,8 @@ driver. You can save to a Pico GX's SD card or to a disk.
 This repository holds **no game data**. The cartridge is built on your
 machine from your files. It is for your own use; do not share it.
 
+This is version 1; see `CHANGELOG.md` for what changed.
+
 ## What you need
 
 - Linux on x86-64 (the bundled Z80 assembler is a Linux binary).

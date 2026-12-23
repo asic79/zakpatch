@@ -547,7 +547,7 @@ rro_rect2:
         call  rro_rect
         xor   a
         ld    (OQ_N),a
-        ret
+        jp    fw_pass               ; DARK-B: the flashlight window (zak.asm)
 
 ; PERF-DEC (2026-12-07): obj_pass's image, decoded once while the room is
 ; current.  HL = the staged image, BC = its size (3 x wc x hc); out:

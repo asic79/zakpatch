@@ -392,6 +392,15 @@ for slot, (room, off, length) in enumerate(records):
             art.append(f"{name}{sfx} equ 0x{len(art_image):04X}\n")
             art_image += data
         art_bank_of[slot] = ART_BANK_NO
+# FONT-OUT (2026-12-22, owner): the game's 8x8 font (build/font8.bin, 96
+# glyphs, 768 B; read only by draw_text, which pages this bank in around a
+# glyph) moves from cart page 0 to the art bank - page 0's room for the
+# flashlight's off-screen staging (DARK-B-GLITCH-2)
+_f8 = (ROOT / "build" / "font8.bin").read_bytes()
+if len(_f8) != 768:
+    raise SystemExit(f"font8.bin: {len(_f8)} bytes, want 768")
+art.append(f"font8 equ 0x{len(art_image):04X}\nFONT_PAGE equ {ART_BANK_NO}\n")
+art_image += _f8
 # rooms_dir.inc = the DIRECTORY TABLES ONLY.  These are read at runtime by
 # room_lookup/entry_id_of/data_ptrs - they must live in the RELOCATED RAM
 # block (included inside main), because the Stage F harness leaves cartridge

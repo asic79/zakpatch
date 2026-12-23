@@ -192,7 +192,8 @@ class SN76489:
     low 4 data bits) followed by a data byte (bit7 clear, high 6 data bits).
     """
 
-    def __init__(self):
+    def __init__(self, home=(0, 1, 2)):
+        self.home = home               # PERC-B: SN tone i -> AY channel home[i]
         self.period = [0, 0, 0]        # 10-bit tone registers (0 -> 0x400)
         # power-up SILENT (owner decision 2026-11-20): a real Tandy's BIOS
         # silences the chip at boot and the captures hold only the game's
@@ -247,22 +248,40 @@ class SN76489:
         return v
 
     def to_ay(self):
-        """One AY register set.  SN tone channel i -> AY channel i; the noise
-        voice (periodic as a tone, white as AY noise) takes an AY channel
-        whose tone is silent, else replaces the QUIETEST tone if it is
-        louder (ties: the noise voice wins on channel C), else is dropped -
-        never AY tone + noise on one channel (the AY combines them).  The
-        count of frames with a dropped / replaced voice is self.conflicts."""
+        """One AY register set.  SN tone channel i -> AY channel home[i].
+        PERC-B (owner 2026-12-21): the white noise - the percussion - always
+        sounds on channel B (the centre); the tone on B moves to a free
+        channel (C, then A) while it does.  With no free channel the
+        QUIETEST tone is dropped if the noise is at least as loud (the B
+        tone takes its channel), else the noise is dropped.  Periodic noise
+        (a pitched voice; no Zak track has it) takes a channel whose tone is
+        silent (C, B, A), else replaces the quietest tone the same way.
+        Never AY tone + noise on one channel (the AY combines them).  The
+        count of frames with a dropped voice is self.conflicts."""
         ay = [0] * AY_REGS
         mixer = 0x3F                     # all tones and noises off (bits 6/7 = 0: port A input)
         chan = [None, None, None]        # AY channel -> voice
         extra = None
         for vo in self.voices():
             if vo[3] < 3:
-                chan[vo[3]] = vo
+                chan[self.home[vo[3]]] = vo
             else:
                 extra = vo
-        if extra is not None:
+        if extra is not None and extra[0] == "noise":
+            if chan[1] is None:
+                chan[1] = extra
+            else:
+                free = [c for c in (2, 0) if chan[c] is None]
+                if free:
+                    chan[free[0]] = chan[1]
+                    chan[1] = extra
+                else:
+                    self.conflicts += 1
+                    q = max((2, 1, 0), key=lambda c: chan[c][2])   # quietest = most attenuated
+                    if extra[2] <= chan[q][2]:
+                        chan[q] = chan[1]
+                        chan[1] = extra
+        elif extra is not None:
             free = [c for c in (2, 1, 0) if chan[c] is None]
             if free:
                 chan[free[0]] = extra
@@ -288,15 +307,61 @@ class SN76489:
         return ay
 
 
+def perc_home(sn_states):
+    """PERC-B: the SN tones' AY channels for one track.  The tone sounding
+    least often with the white noise goes on B, the noise's channel (ties:
+    SN tone 1, then 2, then 0); the other two keep their order on A, C.  A
+    track without white noise keeps the identity."""
+    withn = [0, 0, 0]
+    for v in sn_states:
+        if any(k == "noise" for k, _hz, _a, _c in v):
+            for k, _hz, _a, c in v:
+                if c < 3:
+                    withn[c] += 1
+    if not any(any(k == "noise" for k, *_ in v) for v in sn_states):
+        return (0, 1, 2)
+    b = min((1, 2, 0), key=lambda i: withn[i])
+    rest = [i for i in range(3) if i != b]
+    home = [0, 0, 0]
+    home[b], home[rest[0]], home[rest[1]] = 1, 0, 2
+    return tuple(home)
+
+
 def convert(path, rate_hz=FRAME_HZ):
     """AY register frames sampled at rate_hz (the SN state at each frame
-    time).  Returns (meta, frames)."""
+    time).  Returns (meta, frames).  Two passes: the SN voices of every
+    frame (perc_home's layout), then the AY frames with it."""
+    states = []
+    _walk(path, rate_hz, SN76489(), lambda sn: states.append(sn.voices()))
+    home = perc_home(states)
+    frames = []                          # list of 14-byte AY register sets
+    sn, hdr, spf = _walk(path, rate_hz, SN76489(home), lambda sn: frames.append(sn.to_ay()))
+    meta = {
+        "source": os.path.basename(path),
+        "sn_clk": hdr["sn_clk"],
+        "total_samples": hdr["total"],
+        "loop_field": hdr["loop"],
+        "loop_samples": hdr["loop_samp"],
+        "frame_rate": rate_hz,
+        "frames": len(frames),
+        "duration_s": round(len(frames) / rate_hz, 2),
+        "voice_conflict_frames": sn.conflicts,
+        # the VGM loop point as a frame index (None = no loop: restart at 0).
+        # The PoC player still wraps to frame 0 - the loop-aware player is
+        # part of the format / player work (SOUND-MUSIC-QUALITY A/B).
+        "loop_frame": (int((hdr["total"] - hdr["loop_samp"]) / spf)
+                       if hdr["loop_samp"] else None),
+    }
+    return meta, frames
+
+
+def _walk(path, rate_hz, sn, emit):
+    """Play the VGM's writes into sn, calling emit(sn) at every frame time.
+    Returns (sn, hdr, spf)."""
     spf = SAMPLE_HZ / rate_hz
     raw, hdr = load_vgm(path)
     start = hdr["data_start"]
     d = raw[start:hdr["eof"] if hdr["eof"] else len(raw)]
-    sn = SN76489()
-    frames = []                          # list of 14-byte AY register sets
     samples = 0
     next_t = spf                         # the next frame's sample time
     i = 0
@@ -325,28 +390,12 @@ def convert(path, rate_hz=FRAME_HZ):
         # state then = every write before it
         samples += w
         while next_t <= samples:
-            frames.append(sn.to_ay())
+            emit(sn)
             next_t += spf
     # flush a trailing partial frame so the frame count reflects the duration
     if samples > next_t - spf:
-        frames.append(sn.to_ay())
-    meta = {
-        "source": os.path.basename(path),
-        "sn_clk": hdr["sn_clk"],
-        "total_samples": hdr["total"],
-        "loop_field": hdr["loop"],
-        "loop_samples": hdr["loop_samp"],
-        "frame_rate": rate_hz,
-        "frames": len(frames),
-        "duration_s": round(len(frames) / rate_hz, 2),
-        "voice_conflict_frames": sn.conflicts,
-        # the VGM loop point as a frame index (None = no loop: restart at 0).
-        # The PoC player still wraps to frame 0 - the loop-aware player is
-        # part of the format / player work (SOUND-MUSIC-QUALITY A/B).
-        "loop_frame": (int((hdr["total"] - hdr["loop_samp"]) / spf)
-                       if hdr["loop_samp"] else None),
-    }
-    return meta, frames
+        emit(sn)
+    return sn, hdr, spf
 
 
 def compact_frames(frames):

@@ -97,26 +97,24 @@ sfz_loop:
 ;      C = pen (0-3).  IX preserved (the caller's pc).
 ; Out: AF, BC, DE, HL clobbered.
 ; FULLCART-SCRIPT-STORAGE: the string is read with the CALLER's mapping
-; (bundle strings live in bank 1); ROW80, BLK8 and font8 are cart bank 0
-; data, paged in (b0_in/b0_out) around their reads only.
+; (bundle strings live in bank 1); ROW80 is cart bank 0 data, paged in
+; (b0_in/b0_out) around its read only; font8 is in the art bank (FONT_PAGE,
+; FONT-OUT 2026-12-22), paged in around a glyph's rows; BLK8 is computed.
 draw_text:
         push  ix
         ld    (DT_STR),hl           ; save the string pointer
         ; ---- pen masks (high bit -> bits 3-0, low bit -> bits 7-4) ----
+        ld    a,c                   ; FONT-OUT (route space): the same masks
+        rrca                        ; branch-free - CF = the pen's bit 0,
+        sbc   a,a                   ; A = 0xFF / 0
+        and   0xF0
+        ld    (DT_ML),a
         ld    a,c
-        and   1
-        jr    z,dt_mlz
-        ld    a,0xF0
-        jr    dt_mls
-dt_mlz: xor   a
-dt_mls: ld    (DT_ML),a
-        ld    a,c
-        and   2
-        jr    z,dt_mhz
-        ld    a,0x0F
-        jr    dt_mhs
-dt_mhz: xor   a
-dt_mhs: ld    (DT_MH),a
+        rrca
+        rrca                        ; CF = bit 1
+        sbc   a,a
+        and   0x0F
+        ld    (DT_MH),a
         ; ---- DT_BASE = ROW80[row] + col*2 (the byte column base) ----
         ld    a,e                   ; col
         add   a,a                   ; col*2
@@ -149,7 +147,13 @@ dt_char:
         cp    127
         jr    c,dt_ok
 dt_qm:  ld    a,'?'
-dt_ok:  call  b0_in                 ; the glyph and BLK8: bank 0 data
+dt_ok:  ld    e,a                   ; FONT-OUT (2026-12-22): the glyph is in
+        ld    a,(RMR2_LIVE)         ; the art bank (FONT_PAGE) - paged in at
+        push  af                    ; 0x0000 for its eight rows (it has the
+        and   0xF8                  ; IM1 stub head), the caller's mapping
+        or    FONT_PAGE             ; back after; BLK8 computed (was read
+        call  rm_set                ; from bank 0 with the glyph, b0_in)
+        ld    a,e
         sub   32
         ld    l,a
         ld    h,0
@@ -168,13 +172,9 @@ dt_row:
         ld    a,8
         sub   b                     ; y = 0..7
         add   a,a
-        ld    e,a
-        ld    d,0
-        ld    hl,BLK8
-        add   hl,de
-        ld    e,(hl)
-        inc   hl
-        ld    d,(hl)                ; de = block (d = y*8, e = 0)
+        add   a,a
+        add   a,a
+        ld    d,a                   ; d = BLK8[y]'s high byte (y * 8; low 0)
         ld    a,(DT_BASE)
         ld    l,a
         ld    a,(DT_BASE+1)
@@ -197,7 +197,8 @@ dt_row:
         ld    (hl),a
         pop   hl                    ; the glyph pointer (next row)
         djnz  dt_row
-        call  b0_out
+        pop   af                    ; FONT-OUT: the caller's mapping
+        call  rm_set
         ; ---- advance one cell: DT_BASE += 2 ----
         ld    hl,DT_BASE
         ld    a,(hl)
