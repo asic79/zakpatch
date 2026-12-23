@@ -151,7 +151,8 @@ OBJ_REDRAW      equ   0x9488              ; GFX-GLITCH step 2: 1 = a script chan
                                           ; band is redrawn at the pass end (a)
 ; DARK-ROOMS step B (2026-12-20): the flashlight / lighter window (ScummVM
 ; drawFlashlight) - its state in the free bytes after OBJ_REDRAW (inside the
-; save's 0x9000 range); FW_NEW / FW_RD in the free bytes after FLASHL
+; save's 0x9000 range); FW_RD in the free bytes after FLASHL, FW_NEW after
+; DIRTY2 (LIGHT-OPT O1)
 FW_ST           equ   0x9489              ; bit 0: the window is on; bit 1: a
                                           ; render drew window cells (mask due)
 FW_CAM          equ   0x948A              ; the window as drawn: CAM_X,
@@ -293,10 +294,13 @@ ELEV            equ   COSTUMES+16         ; ELEVATION: actors 1-12's signed elev
 PREPO           equ   ELEV+13             ; OBJ-PREP: id word, 0x80 | prep (0 = none)
                                           ; (COSTUMES' spare half: zeroed with it, saved)
 FLASHL          equ   0x96A0              ; flashlight strips (xStrips, yStrips)
-FW_RD           equ   FLASHL + 2          ; DARK-B: 8 B, the block-0 read helper
-                                          ; (copied from ROM by fw_mask)
-FW_NEW          equ   FLASHL + 10         ; DARK-B: 5 B, the window this pass
-                                          ; (FW_CAM .. FW_H's layout)
+FW_RD           equ   FLASHL + 2          ; DARK-B: 13 B, the block-0 mask helper
+                                          ; (copied from ROM by fw_mask; LIGHT-OPT
+                                          ; O1: a pair of bytes, was one - 8 B)
+FW_NEW          equ   0x94FA              ; DARK-B: 5 B, the window this pass
+                                          ; (FW_CAM .. FW_H's layout; LIGHT-OPT
+                                          ; O1: moved from FLASHL + 10 - free, past
+                                          ; DIRTY2, before VNAMES)
 FW_STG          equ   FLASHL + 15         ; DARK-B-GLITCH-2 H6: fw_addr's rows - 0
                                           ; the band, 32 the staging (fw_rowtab_s)
 TRACE           equ   0x96B0              ; two 127-entry trace pages
@@ -2019,7 +2023,9 @@ fw_store:
 ; Frame (IX): +0 Oc0, +1 Oc1, +2 OY, +3 OY + OH (the old light), +4 NY,
 ; +5 NY + NH (the new), +6 the row, +7 the run's first cell (0xFF: none),
 ; +8 Nc0, +9 Nc1, +10 Nr1, +11 the cell, +12 Nr0, +13 Or1, +14 Owx0, +15
-; Owx1 (the old window's bytes, room: it starts and ends at half a cell).
+; Owx1 (the old window's bytes, room: it starts and ends at half a cell),
+; +16 .. +19 the pending rectangle's c0, c1, r0, r1 (LIGHT-OPT O2; +16 0xFF:
+; none).
 fwp_inc:
         push  ix
         call  fw_cells              ; the old light: D = c0, E = c1
@@ -2028,11 +2034,12 @@ fwp_inc:
         ld    a,(FW_H)
         add   a,c
         ld    b,a
-        ld    hl,-16
+        ld    hl,-20
         add   hl,sp
         ld    sp,hl
         ld    ix,0
         add   ix,sp
+        ld    (ix+16),0xFF          ; O2: no pending rectangle
         ld    (ix+0),d
         ld    (ix+1),e
         ld    (ix+2),c
@@ -2085,6 +2092,7 @@ fwi_eor:
         inc   (ix+6)
         jr    fwi_r
 fwi_old:                            ; the old light's cells outside the new: black
+        call  fwi_pend              ; (O2: the last rectangle drawn first)
         ld    a,(ix+3)
         add   a,7
         rrca
@@ -2124,22 +2132,54 @@ fwo_nc: inc   (ix+11)
 fwo_nr: inc   (ix+6)
         jr    fwo_r
 fwi_end:
-        ld    hl,16
+        ld    hl,20
         add   hl,sp
         ld    sp,hl
         pop   ix
         ld    hl,FW_ST
         res   1,(hl)
         jp    rb_full
-; the run [+7, +11) of row +6, if one is open: drawn (render_band +
-; obj_pass, both narrowed to it), closed.  IX kept.
-; DARK-B-GLITCH-2 H6: drawn in the staging (FW_STG = 32: fw_addr's rows,
-; RB_ROW0; obj_rows' row table orw_tab), masked there (fw_mask_run), then
-; copied to the band at once (fw_cpy) - no stage of the run is shown.
+; the run [+7, +11) of row +6, if one is open: closed.  LIGHT-OPT O2: a run
+; with the pending rectangle's cells, in the row below it, makes it one row
+; taller; another run has the pending one drawn (fwi_pend) and becomes the
+; pending one.  IX kept.
+; ZOOM-SWAP shares the staging: bb_freeze shows those rows (split_room
+; patched) around rr_objredraw, whose end runs fw_pass - while the view is
+; frozen the run is drawn in place at once (H5), the row's mask follows.
 fwi_flush:
         ld    a,(ix+7)
         cp    0xFF
         ret   z
+        ld    d,a                   ; D = the run's first cell
+        ld    (ix+7),0xFF
+        ld    a,(spr_hi+1)
+        cp    ROOM_SCR>>10 & 0x30
+        jr    nz,fwi_dir
+        ld    a,(ix+16)
+        cp    d
+        jr    nz,fwi_new
+        ld    a,(ix+17)
+        cp    (ix+11)
+        jr    nz,fwi_new
+        ld    a,(ix+19)
+        cp    (ix+6)
+        jr    nz,fwi_new
+        inc   (ix+19)               ; the same cells, the next row: merged
+        ret
+fwi_new:
+        push  de
+        call  fwi_pend
+        pop   de
+        ld    (ix+16),d
+        ld    a,(ix+11)
+        ld    (ix+17),a
+        ld    a,(ix+6)
+        ld    (ix+18),a
+        inc   a
+        ld    (ix+19),a
+        ret
+fwi_dir:
+        ld    a,d
         ld    (RB_X0),a
         ld    a,(ix+11)
         ld    (RB_X1),a
@@ -2147,39 +2187,7 @@ fwi_flush:
         ld    (RB_Y0),a
         inc   a
         ld    (RB_Y1),a
-        ; ZOOM-SWAP shares the staging: bb_freeze shows those rows (split_room
-        ; patched) around rr_objredraw, whose end runs fw_pass - while the view
-        ; is frozen the run is drawn in place (H5), the row's mask follows
-        ld    a,(spr_hi+1)
-        cp    ROOM_SCR>>10 & 0x30
-        jr    nz,fwi_dir
-        ld    a,32
-        ld    (FW_STG),a
-        ld    hl,fw_rowtab_s
-        ld    (orw_tab+1),hl
-        ld    a,(ix+6)
-        ld    e,0
-        call  fw_addr
-        ld    (RB_ROW0),hl
-        push  ix
-        call  render_band
-        call  obj_pass
-        pop   ix
-        ld    a,(ix+6)
-        ld    d,(ix+7)
-        ld    e,(ix+11)
-        call  fw_mask_run           ; (IX kept)
-        xor   a
-        ld    (FW_STG),a
-        ld    hl,ROW80
-        ld    (orw_tab+1),hl
-        ld    a,(ix+6)
-        ld    d,(ix+7)
-        ld    e,(ix+11)
-        ld    (ix+7),0xFF
-        jp    fw_cpy
-fwi_dir:
-        ld    a,(ix+6)
+        dec   a
         ld    e,0
         call  fw_addr               ; (FW_STG = 0: the band)
         ld    (RB_ROW0),hl
@@ -2187,7 +2195,53 @@ fwi_dir:
         call  render_band
         call  obj_pass
         pop   ix
-        ld    (ix+7),0xFF
+        ret
+; the pending rectangle (+16 .. +19), if any: drawn (render_band + obj_pass,
+; narrowed to it) in the staging (H6: FW_STG = 32 - fw_addr's rows, RB_ROW0;
+; obj_rows' row table orw_tab), masked there (fw_mask_run), then copied to
+; the band a row at a time (fw_cpy) - no stage of it is shown; none after.
+; IX kept.
+fwi_pend:
+        ld    a,(ix+16)
+        cp    0xFF
+        ret   z
+        ld    (RB_X0),a
+        ld    a,(ix+17)
+        ld    (RB_X1),a
+        ld    a,(ix+18)
+        ld    (RB_Y0),a
+        ld    a,(ix+19)
+        ld    (RB_Y1),a
+        ld    a,32
+        ld    (FW_STG),a
+        ld    hl,fw_rowtab_s
+        ld    (orw_tab+1),hl
+        ld    a,(ix+18)
+        ld    e,0
+        call  fw_addr
+        ld    (RB_ROW0),hl
+        push  ix
+        call  render_band
+        call  obj_pass
+        pop   ix
+        ld    b,(ix+18)
+        ld    c,(ix+19)
+        ld    d,(ix+16)
+        ld    e,(ix+17)
+        call  fw_mask_run           ; (IX kept)
+        xor   a
+        ld    (FW_STG),a
+        ld    hl,ROW80
+        ld    (orw_tab+1),hl
+fwp_cl: ld    a,(ix+18)             ; a row at a time
+        ld    d,(ix+16)
+        ld    e,(ix+17)
+        call  fw_cpy
+        inc   (ix+18)
+        ld    a,(ix+18)
+        cp    (ix+19)
+        jr    c,fwp_cl
+        ld    (ix+16),0xFF
         ret
 
 ; H6: A = row, D = c0, E = c1 (room cells) -> those cells' 8 lines copied
@@ -2308,21 +2362,20 @@ fwn_yes:
 ; 0xAA a byte's left pixel, 0x55 its right).  The reads go through FW_RD
 ; (RAM: the lower ROM off for one byte - block 0 lies under this page).
 ; Frame (IX): +0 lb0, +1 lb1 (the cells' bytes, room bytes), +2 wx0, +3 wx1
-; (the window's), +4 Y, +5 Y + H, +6 the line, +7 the cells' last line + 1.
+; (the window's), +4 Y, +5 Y + H, +6 the line, +7 the cells' last line + 1,
+; +8 / +9 the line's row base (LIGHT-OPT O1).
 fw_mask:
         call  fw_rdcp
         call  fw_cells
         jr    fwm_go
-; DARK-B-GLITCH-2 H6: row A, cells [D, E) only (a run, in the staging)
+; DARK-B-GLITCH-2 H6: rows [B, C), cells [D, E) only (a run, in the
+; staging; LIGHT-OPT O2: rows [B, C), was row A)
 fw_mask_run:
         push  de
-        push  af
+        push  bc
         call  fw_rdcp
-        pop   af
+        pop   bc
         pop   de
-        ld    b,a
-        inc   a
-        ld    c,a
         jr    fwm_go
 ; DARK-B-GLITCH: row A of the light only (a row of its cells)
 fw_mask_row:
@@ -2340,6 +2393,7 @@ fwm_go: ld    a,d
         cp    c
         ret   nc
         push  ix
+        push  hl                    ; +8, +9: the row's base (O1; set at its line 0)
         ld    a,c
         add   a,a
         add   a,a
@@ -2378,20 +2432,24 @@ fwm_go: ld    a,d
 fwm_l:  ld    a,(ix+6)
         cp    (ix+7)
         jr    nc,fwm_end
-        push  af
+        and   7                     ; LIGHT-OPT O1: the row's base once a row
+        jr    nz,fwm_ln             ; (+6 starts at a row's line 0)
+        ld    a,(ix+6)
         rrca
         rrca
         rrca
         and   0x1F
         ld    e,0
         call  fw_addr               ; HL = 80 row
-        pop   af
-        and   7
-        add   a,a
+        ld    (ix+8),l
+        ld    (ix+9),h
+        xor   a
+fwm_ln: add   a,a
         add   a,a
         add   a,a                   ; + 0x800 a line
-        add   a,h
+        add   a,(ix+9)
         ld    h,a
+        ld    l,(ix+8)
         ld    a,(ix+6)
         cp    (ix+4)
         jr    c,fwm_all             ; above the window
@@ -2425,6 +2483,7 @@ fwm_end:
         pop   bc
         pop   bc
         pop   bc
+        pop   bc
         pop   ix
         ret
 
@@ -2446,76 +2505,71 @@ fwzr_l: ld    (hl),0
         ret
 
 ; HL = the line's base, A = the corner row (0-7) -> the window's first two
-; bytes AND fw_fwd's row, its last two AND fw_bkw's.  HL kept.
+; bytes AND fw_fwd's row, its last two AND fw_bkw's.  A, BC, DE, HL clobbered.
+; LIGHT-OPT O1: a pair in one FW_RD call (was a call a byte, fw_and).
 fw_corner:
         add   a,a
+        push  af                    ; the row's offset in the tables
+        push  hl                    ; the line's base
         ld    e,a
         ld    d,0
-        push  de
-        ld    a,(ix+2)
-        push  hl
         ld    hl,fw_fwd
-        call  fwc_two
-        pop   hl
-        pop   de
-        ld    a,(ix+3)
-        sub   2
-        push  hl
-        ld    hl,fw_bkw
-        call  fwc_two
-        pop   hl
-        ret
-; (the line's base on the stack above the return; HL = a table, DE = the
-; row's offset, A = the first byte) -> two bytes masked
-fwc_two:
         add   hl,de
         ld    c,(hl)
         inc   hl
-        ld    b,(hl)                ; C = the first byte's mask, B = the second's
-        pop   de                    ; the return
-        pop   hl                    ; the line's base
+        ld    e,(hl)                ; C, E = the first two bytes' masks
+        pop   hl
         push  hl
-        push  de
-        push  bc
-        push  af
-        call  fw_and
+        ld    a,(ix+2)              ; wx0
+        call  fwc_go
+        pop   hl
         pop   af
-        pop   bc
-        inc   a
-        ld    c,b
-        jp    fw_and
-; HL = the line's base, A = the byte, C = the mask -> that byte AND C (read
-; with the lower ROM off).  HL, C kept; A, B, DE clobbered.
-fw_and: push  hl
+        push  hl
         ld    e,a
         ld    d,0
+        ld    hl,fw_bkw
         add   hl,de
-        ld    b,GA_PORT >> 8
+        ld    c,(hl)
+        inc   hl
+        ld    e,(hl)                ; C, E = the last two bytes' masks
+        pop   hl
+        ld    a,(ix+3)
+        sub   2                     ; wx1 - 2
+; HL = the line's base, A = the first byte, C / E = the two bytes' masks ->
+; both bytes masked (FW_RD returns to the caller).  A, B, D, HL clobbered.
+fwc_go: add   a,l                   ; HL = the base + A
+        ld    l,a
+        jr    nc,fwc_nc
+        inc   h
+fwc_nc: ld    b,GA_PORT >> 8
         di                          ; H6c: MRER_LIVE read under DI (a split's
         ld    a,(MRER_LIVE)         ; mode switch rewrites it; FW_RD's ei
         ld    d,a                   ; ends the window)
         or    0x0C                  ; both ROMs off (H6: the staging, block 3)
-        call  FW_RD                 ; E = the byte
-        ld    a,e
-        and   c
-        ld    (hl),a
-        pop   hl
-        ret
-fw_rdcp:                            ; the read helper into RAM
+        jp    FW_RD                 ; HL, HL + 1 AND C, E
+fw_rdcp:                            ; the mask helper into RAM
         ld    hl,fw_rd_src
         ld    de,FW_RD
         ld    bc,fw_rd_len
         ldir
         ret
-; the read helper, copied to RAM (FW_RD): the lower ROM off for one byte
+; the mask helper, copied to RAM (FW_RD), entered under DI: the ROMs off
+; (A) for two bytes - HL AND C, HL + 1 AND E - then D (the mode) back.  C
+; is free in out (c): the Gate Array decodes B only (B = 0x7F).
 fw_rd_src:
-        di
         out   (c),a
-        ld    e,(hl)
+        ld    a,(hl)
+        and   c
+        ld    (hl),a
+        inc   hl
+        ld    a,(hl)
+        and   e
+        ld    (hl),a
         out   (c),d
         ei
         ret
 fw_rd_len       equ   $ - fw_rd_src
+        assert fw_rd_len <= 13 && FW_RD + fw_rd_len <= FW_STG
 ; ScummVM v1FwdCurveData / v1BkwdCurveData as mode-0 byte masks: a row =
 ; the window's first (or last) two bytes; rows from the top (bottom: mirrored)
 fw_fwd: defb  0x00,0x00, 0x00,0x55, 0x00,0xFF, 0x00,0xFF
@@ -8941,7 +8995,8 @@ main_len        equ   main_end-main
         assert (ON_BUF >> 8) == (IBUF >> 8) ; (the bridges return their low bytes)
         assert FLASHL + 2 <= TRACE
  ifdef  PLAYABLE                         ; DARK-B: the window's code is PLAYABLE only
-        assert FW_NEW + 5 <= FW_STG && FW_STG < TRACE && FW_RD + fw_rd_len <= FW_NEW
+        assert FW_RD + fw_rd_len <= FW_STG && FW_STG < TRACE   ; LIGHT-OPT O1
+        assert FW_NEW > DIRTY2_X0 + 3 && FW_NEW + 5 <= VNAMES  ; 0x94FA-0x94FE
         assert FW_H < RB_X0 && FW_H < SPAGE_TAB      ; 0x9489-0x948E
  endif
         assert SBASE + BUNDLE_LEN <= 0x3FF0   ; read in place from bank 1

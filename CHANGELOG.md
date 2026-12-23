@@ -1,5 +1,23 @@
 # Changelog
 
+## Version 1.1 (2026-12-23)
+
+### Game
+
+- **Faster lighter and flashlight.** Moving the light in the dark rooms
+  is quicker: about 18 % for the flashlight and 26 % for the lighter. The
+  lit area looks exactly as in version 1.
+
+### Saves
+
+Saves made with version 1 are refused by version 1.1 ("This save is from
+another version").
+
+### Reference build
+
+`patch_cart: VERIFIED` means your cartridge is byte for byte this one:
+SHA-256 `594a7c5a204db5faac31068f43ecca21f993732b83f4acfd766b788ab96fe406`.
+
 ## Version 1 (2026-12-23)
 
 The first release. Changes since release candidate 5 (RC5, 2026-12-20):
